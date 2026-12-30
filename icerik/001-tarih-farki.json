@@ -1,0 +1,11 @@
+{
+ "id": "001-tarih-farki",
+ "sahneler": [
+  {"tur":"kanca","metin":["Tarihi geçti diye makarnayı çöpe mi atıyorsun?","Dur, belki de hiç bozulmadı."]},
+  {"tur":"ikitarih","metin":["Paketlerde iki farklı tarih var.","Çoğumuz ikisini aynı sanıyoruz."]},
+  {"tur":"stt","metin":["Birincisi, son tüketim tarihi.","Çiğ tavuk gibi çabuk bozulan gıdalarda yazar.","Bu, güvenlikle ilgili. Geçtiyse yeme."]},
+  {"tur":"tett","metin":["İkincisi, tavsiye edilen tüketim tarihi.","Makarna, bakliyat, bisküvi gibi.","Bu ise kaliteyle ilgili."]},
+  {"tur":"liste","metin":["Paket açılmamışsa ve doğru saklandıysa,","tarihi geçse de hâlâ yenebilir olabilir.","Ama kokusu ya da rengi bozulduysa, yeme."]},
+  {"tur":"soru","metin":["Şimdi dolabından bir paket al.","Üstünde hangisi yazıyor? Yorumlara yaz."]}
+ ]
+}

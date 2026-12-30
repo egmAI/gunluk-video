@@ -1,0 +1,62 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:A;src:url(font/archivo-latin-ext-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:A;src:url(font/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%;unicode-range:U+0000-00FF,U+0131,U+2000-22FF}
+@font-face{font-family:D;src:url(font/doto-latin-ext-900-normal.woff2);font-weight:900;unicode-range:U+0100-02FF}
+@font-face{font-family:D;src:url(font/doto-latin-900-normal.woff2);font-weight:900;unicode-range:U+0000-00FF,U+0131}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:A;font-weight:900;color:#17130f}
+.s{position:absolute;inset:0;overflow:hidden}
+.e{position:absolute;transform-origin:50% 50%}
+.h{font-stretch:75%;line-height:.94;letter-spacing:-.015em;font-size:150px;left:80px;width:900px;top:250px;text-wrap:balance}
+.d{font-family:D;font-weight:900;-webkit-text-stroke:3px currentColor}
+.lab{background:#fff;padding:36px 44px;border-radius:14px}
+.lab small{display:block;font-size:50px;font-weight:800;font-stretch:80%;line-height:1.05}
+.lab .d{font-size:104px;line-height:1.1;margin-top:10px;white-space:nowrap}
+.st{border:14px solid currentColor;border-radius:20px;padding:14px 38px;font-size:112px;font-stretch:75%;white-space:nowrap;line-height:1.05}
+.row{left:80px;width:880px;font-size:72px;font-stretch:80%;font-weight:800;line-height:1.05;display:flex;gap:34px;align-items:center}
+.row svg{flex:none}
+#cap{position:absolute;left:80px;width:880px;top:1335px;text-align:center;font-size:66px;font-weight:850;font-stretch:88%;line-height:1.32;text-wrap:balance}
+#cap span{background:#17130f;color:#fff;padding:5px 15px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#cap b{font-weight:850;color:#8d857b}#cap b.on{color:#fff}
+#chip{position:absolute;left:80px;top:165px;font-size:38px;font-weight:800;font-stretch:90%}
+#src{font-size:32px;font-weight:600;left:80px;top:1262px}
+</style>
+<body><div id=root></div><div id=chip>bize bunu…</div><div id=cap></div>
+<script>
+const K='#17130f',Y='#ffcf1a',R='#e8452c',G='#35b36b',B='#a9d8f5';
+const pasta=(w,date='12.10.26')=>`<svg width=${w} viewBox="0 0 520 640"><path d="M30 40 L490 40 L470 90 L480 560 L495 610 L25 610 L40 560 L50 90Z" fill="#2456c7"/><path d="M30 40H490L478 72H42Z M37 580H484L495 610H25Z" fill="#173c91"/>
+<rect x=95 y=125 width=330 height=92 rx=10 fill="#fff"/><text x=260 y=192 text-anchor=middle font-size=68 font-weight=900 fill="#2456c7" style="font-stretch:75%">MAKARNA</text>
+<rect x=95 y=245 width=330 height=180 rx=90 fill="#f7e3b0"/>${[0,1,2,3,4,5,6].map(i=>`<g transform="translate(${135+i*42} ${i%2?365:308}) rotate(${i*37-60})"><rect x=-36 y=-13 width=72 height=26 rx=5 fill="#e9a82b"/><path d="M-20 -13L-10 13M0 -13L10 13M20 -13L30 13" stroke="#b97a10" stroke-width=5 /></g>`).join('')}
+<rect x=95 y=455 width=330 height=88 rx=8 fill="#fff"/><text x=260 y=520 text-anchor=middle font-size=66 font-family=D stroke="${K}" stroke-width=2 fill="${K}">${date}</text></svg>`;
+const bin=w=>`<svg width=${w} viewBox="0 0 400 460"><path d="M50 110H350L320 450H80Z" fill="${K}"/><path d="M130 160L142 400M200 160V400M270 160L258 400" stroke="${Y}" stroke-width=16 stroke-linecap=round /><rect x=25 y=62 width=350 height=42 rx=10 fill="${K}"/><rect x=150 y=28 width=100 height=40 rx=12 fill=none stroke="${K}" stroke-width=16 /></svg>`;
+const tavuk=w=>`<svg width=${w} viewBox="0 0 620 420"><rect x=10 y=60 width=600 height=340 rx=46 fill="#fff"/><rect x=42 y=92 width=536 height=276 rx=30 fill="#ffd9cf"/><g fill="#f4a48f" stroke="#c96a52" stroke-width=8><path d="M110 250C90 160 200 110 270 160C330 205 290 300 220 310C160 318 120 300 110 250Z"/><path d="M330 235C330 150 440 120 490 180C530 235 480 320 410 315C360 310 332 285 330 235Z"/></g><path d="M160 215C180 185 215 180 240 195M375 215C390 185 430 180 450 200" stroke="#fff" stroke-width=12 stroke-linecap=round fill=none opacity=.7 /></svg>`;
+const ok=(c,x)=>`<svg width=96 height=96 viewBox="0 0 96 96"><rect width=96 height=96 rx=18 fill="${c}"/><path d="${x?'M28 28L68 68M68 28L28 68':'M24 50L42 68L74 30'}" stroke="#fff" stroke-width=14 stroke-linecap=round stroke-linejoin=round fill=none /></svg>`;
+// e(css, giriş sn (metin parçası no + kayma), efekt, html)
+const e=(css,p,dt,fx,h,c='')=>`<div class="e ${c}" data-p=${p} data-d=${dt} data-fx=${fx} style="${css}">${h}</div>`;
+const S={
+kanca:[Y,e('',0,-1,'none','TARİHİ GEÇTİ DİYE ÇÖPE Mİ?','h')+e('left:690px;top:850px',0,-1,'none',bin(330))+e('left:120px;top:690px',0,0,'cop',pasta(480))+e('left:210px;top:930px;color:'+R+';background:'+Y,1,.05,'stamp','DUR!','st')],
+ikitarih:[B,e('font-size:180px',0,-.1,'up','2 FARKLI TARİH','h')+e('left:80px;top:640px',0,.35,'left','<small>Son tüketim tarihi</small><div class=d>12.10.26</div>','lab')+e('left:225px;top:985px',0,.8,'right','<small>Tavsiye edilen tüketim tarihi</small><div class=d>12.10.26</div>','lab')+e('left:690px;top:745px;width:230px;height:230px;border-radius:50%;background:'+K+';color:#fff;font-size:190px;line-height:215px;text-align:center',1,.3,'stamp','≠')],
+stt:[R,e('color:#fff',0,-.1,'up','SON TÜKETİM TARİHİ','h')+e('left:200px;top:600px',0,.25,'drop',tavuk(680))+e('left:80px;top:1090px;color:#fff;font-size:92px;font-stretch:75%',2,0,'up','= GÜVENLİK')+e('left:150px;top:740px;font-size:100px;color:'+R+';background:#fff',2,1.25,'stamp','GEÇTİYSE YEME','st')],
+tett:[G,e('font-size:134px',0,-.1,'up','TAVSİYE EDİLEN TÜKETİM TARİHİ','h')+e('left:90px;top:690px',0,.3,'drop',pasta(400))+e('left:560px;top:760px',1,.55,'right','Bakliyat','lab px')+e('left:560px;top:925px',1,1.05,'right','Bisküvi','lab px')+e('left:540px;top:1090px;font-size:92px;font-stretch:75%',2,0,'up','= KALİTE')],
+liste:[Y,e('font-size:140px',0,-.1,'up','TARİHİ GEÇSE DE YENİR Mİ?','h')+e('top:610px',0,.1,'left',ok(G)+'Paket açılmamış','row')+e('top:745px',0,1.2,'left',ok(G)+'Doğru saklanmış','row')+e('top:880px',1,.4,'left','<span style="width:96px;text-align:center">→</span>Hâlâ yenebilir olabilir','row')+e('top:1040px;font-size:66px;background:'+K+';color:#fff;padding:26px;border-radius:24px',2,.1,'up',ok(R,1)+'Kokusu bozuksa yeme','row')+e('',0,.1,'up','Kaynak: Türk Gıda Kodeksi, etiketleme yönetmeliği','src')],
+soru:[B,e('font-size:180px',0,-.1,'up','SENİNKİ HANGİSİ?','h')+e('left:80px;top:690px',0,.2,'left',pasta(430,'??.??.??'))+e('left:575px;top:730px;color:#fff;background:'+R+';border:0;width:365px;text-align:center',1,.1,'right','STT','st')+e('left:575px;top:930px;background:'+G+';border:0;width:365px;text-align:center',1,.45,'right','TETT','st')]};
+let T;const cl=x=>Math.max(0,Math.min(1,x)),out=x=>1-Math.pow(1-x,4),back=x=>1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+function kur(z){T=z;root.innerHTML=z.sahneler.map(s=>`<div class=s style="background:${S[s.tur][0]}">${S[s.tur][1]}</div>`).join('');
+ document.querySelectorAll('.src').forEach(x=>x.id='src');document.querySelectorAll('.px').forEach(x=>{x.style.fontSize='72px';x.style.fontStretch='80%'});}
+function git(t){[...root.children].forEach((n,i)=>{const s=T.sahneler[i],son=i==T.sahneler.length-1;
+  n.style.display=t>=s.bas-.0001&&(son||t<s.son+.3)?'':'none';
+  n.style.clipPath=i?`inset(${100*(1-out(cl((t-s.bas)/.3)))}% 0 0 0)`:'none';
+  n.querySelectorAll('.e').forEach(x=>{const u=t-s.parca[x.dataset.p].bas-+x.dataset.d,f=x.dataset.fx,q=cl(u/.38),o=out(q),b=back(q);let r='',a=u>=0?1:0;
+   if(f=='none'){a=1}
+   if(f=='up')r=`translateY(${90*(1-o)}px)`,a=o;
+   if(f=='left')r=`translateX(${-1000*(1-o)}px)`;
+   if(f=='right')r=`translateX(${1000*(1-o)}px)`;
+   if(f=='drop')r=`translateY(${-1100*(1-b)}px) rotate(${Math.sin(t*2)*1.5}deg)`;
+   if(f=='stamp'){const k=cl(u/.16);r=`rotate(-8deg) scale(${2.4-1.4*k*k})`}
+   if(f=='cop'){a=1;const stop=s.parca[1].bas,k=cl(t/ stop),m=out(cl((t-stop)/.3));r=`translateX(${(150*k*k)*(1-m)}px) rotate(${(26*k*k)*(1-m)+Math.sin(t*9)*1.5}deg)`}
+   x.style.transform=r;x.style.opacity=a})});
+ const ps=T.sahneler.flatMap(s=>s.parca),p=ps.filter(p=>t>=p.bas).pop()||ps[0];
+ cap.innerHTML='<span>'+p.kelime.map(k=>`<b class="${t>=k.bas?'on':''}">${k.w}</b>`).join(' ')+'</span>';
+ chip.style.color=T.sahneler.find(s=>t>=s.bas&&t<s.son)?.tur=='stt'?'#fff':K;}
+</script>
