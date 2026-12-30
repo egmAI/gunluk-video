@@ -5,11 +5,14 @@
   "kac_gunde_bir": 3,
   "aylik_yayin_siniri": 20,
   "bekleyen_taslak_siniri": 3,
-  "saat": "19:00",
+  "saat": "10:00",
   "saat_dilimi": "Europe/Istanbul",
   "konu": "Gerçek hayatta dikkat etmemiz gereken, kimsenin söylemediği, insanın ancak yaşayarak öğrendiği şeyler",
-  "aglar": ["instagram", "tiktok"],
+  "aglar": [
+    "instagram",
+    "tiktok"
+  ],
   "metricool_blog_id": "9455268",
   "yapay_zeka_etiketi": true,
-  "ses": "ema"
+  "ses": "amca"
 }

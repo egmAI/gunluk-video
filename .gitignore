@@ -1,4 +1,5 @@
 cikti/gecici/
-ses/
-klip/
+/ses/
+/klip/
+/is/
 __pycache__/

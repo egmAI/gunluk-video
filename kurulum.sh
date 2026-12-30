@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Seslendirme araçlarını kurar. EMA Lightning (Apache-2.0) ilk kullanımda iner; Piper fahrettin sesi (CC0) yedektir.
+# Tecrübe Amca sistemini kurar: çizim (Blender) ve seslendirme (VoxCPM2, Apache-2.0) ayrı ortamlarda durur.
 set -euo pipefail
-cd "$(dirname "$0")"
-pip install -q onnxruntime normalizer-tr piper-tts numpy
-[ -f ses/tr_TR-fahrettin-medium.onnx ] && exit 0
-mkdir -p ses
-T=$(mktemp -d)
-curl -sfL https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-tr_TR-fahrettin-medium.tar.bz2 | tar xj -C "$T"
-cp "$T"/*/tr_TR-fahrettin-medium.onnx* ses/
+O="${AMCA_ORTAM:-$HOME/.amca}"; mkdir -p "$O"
+[ -x "$O/ciz/bin/python" ] || python3.13 -m venv "$O/ciz"
+[ -x "$O/ses/bin/python" ] || python3.13 -m venv "$O/ses"
+"$O/ciz/bin/pip" install -q bpy==5.3.1 numpy==2.6.0 scipy==1.18.1 scikit-image==0.26.0 pillow==13.0.0 soundfile==0.14.0 & P=$!
+"$O/ses/bin/pip" install -q voxcpm==2.0.3 torch==2.16.0 torchaudio==2.11.1 transformers==5.27.1 faster-whisper==1.2.1 numpy==2.5.5 scipy==1.18.1 pillow==13.0.0 soundfile==0.14.0
+wait $P
+HF_HUB_DISABLE_XET=1 "$O/ses/bin/python" -c "from huggingface_hub import snapshot_download as s; s('openbmb/VoxCPM2', revision='7936080b41163874f38610f46f438e2c0757f9fd')" >/dev/null 2>&1
+echo hazır

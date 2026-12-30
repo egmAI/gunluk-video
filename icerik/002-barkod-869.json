@@ -1,0 +1,87 @@
+{
+ "id": "002-barkod-869",
+ "konu": "869 ile başlayan barkod yerli malı demek değildir",
+ "kancalar": [
+  "869, yerli malı demek değil.",
+  "Yerli diye bunu mu aldın?",
+  "Barkoda bakıp yerli mi diyorsun?"
+ ],
+ "kaynaklar": [
+  {
+   "bilgi": "GS1 ön eki ürünün menşe ülkesini göstermez; 868-869 GS1 Türkiye'ye aittir",
+   "url": "https://gs1.org/prefixes"
+  },
+  {
+   "bilgi": "Üretim yeri Türkiye olan perakende malların etiketinde YERLİ ÜRETİM logosu zorunludur",
+   "url": "https://ticaret.gov.tr/haberler/fiyat-etiketinde-yerli-uretim-logosu-kullanimina-iliskin-teblig-yayimlanarak-yu"
+  },
+  {
+   "bilgi": "Logo varsa ayrıca üretim yeri yazılması gerekmez; etikette üretim yeri bilgisi bulunur",
+   "url": "https://www.alomaliye.com/2019/07/27/fiyat-etiketi-yonetmeligi-27-07-2019/"
+  }
+ ],
+ "aciklama": "869 firmanın barkodu nereden aldığını söyler, malın nerede üretildiğini değil. Raf etiketinde \"Yerli Üretim\" logosunu ara.",
+ "etiketler": [
+  "#bunubiliyormuydun",
+  "#barkod",
+  "#yerliüretim",
+  "#market",
+  "#tecrübeamca"
+ ],
+ "sahneler": [
+  {
+   "sablon": "giris",
+   "soz": "Sekiz yüz altmış dokuz, yerli malı demek değil!",
+   "yazi": "869, yerli malı demek değil!",
+   "buyuk": "869"
+  },
+  {
+   "sablon": "buyutec",
+   "soz": "Barkodun başındaki o rakama bakıp, yerli sanıyorsun değil mi?",
+   "nesne": "kutu",
+   "hedef": "barkod"
+  },
+  {
+   "sablon": "anlat",
+   "soz": "O rakam, firmanın barkodu nereden aldığını söyler.",
+   "ifade": "ciddi"
+  },
+  {
+   "sablon": "efsane",
+   "soz": "Malın nerede yapıldığını değil!",
+   "iddia": "869 =\nyerli malı",
+   "damga": "YANLIŞ"
+  },
+  {
+   "sablon": "karsilastirma",
+   "soz": "Yani yurt dışında yapılan bir ürün de aynı rakamla başlayabilir.",
+   "sol": {
+    "ad": "BİSKÜVİ",
+    "damga": "Üretim yeri: Türkiye"
+   },
+   "sag": {
+    "ad": "KRAKER",
+    "damga": "Üretim yeri: yurt dışı"
+   }
+  },
+  {
+   "sablon": "etiket",
+   "soz": "Sen raftaki fiyat etiketine bak. Türkiye'de üretilen malda, yerli üretim logosu olması gerekir.",
+   "vurgu": "YERLİ ÜRETİM"
+  },
+  {
+   "sablon": "kapanis",
+   "soz": "Hadi mutfağa git, say bakalım: Dolapta kaç tane yerli malı var? Yaz bana.",
+   "ifade": "guler"
+  },
+  {
+   "sablon": "imza",
+   "soz": "Bize bunu söylemediler evlat!",
+   "ifade": "guler",
+   "ara": 0.9
+  }
+ ],
+ "yaz": {
+  "Sekiz yüz altmış dokuz": "869"
+ }
+}
