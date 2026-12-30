@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:A;src:url(font/ArchivoReel.ttf)}
+@font-face{font-family:D;src:url(font/doto-latin-ext-900-normal.woff2);unicode-range:U+0100-02FF}
+@font-face{font-family:D;src:url(font/doto-latin-900-normal.woff2)}
+body{margin:0;background:transparent;font-family:A}#k{display:inline-block;padding:110px}
+.etiket{position:relative;width:760px;background:linear-gradient(160deg,#fffdf6,#ece6d8);border-radius:18px;transform:rotate(-2.5deg);box-shadow:0 34px 60px #000a,0 4px 10px #0006;overflow:hidden;color:#1c1a17}
+.etiket:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 80%,#fff8 88%,#fff0 96%)}
+.ust{background:var(--r);color:#fff;font-size:50px;line-height:1.1;padding:26px 40px 24px}
+.orta{display:flex;justify-content:space-between;align-items:center;padding:20px 40px 26px}
+.t{font:900 112px/1.15 D;-webkit-text-stroke:3px #1c1a17;white-space:nowrap}
+.b{width:120px;height:104px;background:repeating-linear-gradient(90deg,#1c1a17 0 5px,#0000 5px 9px,#1c1a17 9px 11px,#0000 11px 19px)}
+.damga{font-size:88px;line-height:1;color:var(--r);background:#fff;border:12px solid var(--r);border-radius:20px;padding:20px 36px 24px;transform:rotate(-6deg);box-shadow:0 18px 40px #000a;white-space:nowrap}
+</style><div id=k></div><script>
+function kart(o){k.innerHTML=o.damga?`<div class=damga style="--r:${o.renk}">${o.damga}</div>`:`<div class=etiket style="--r:${o.renk}"><div class=ust>${o.ust}</div><div class=orta><div class=t>${o.ana}</div><div class=b></div></div></div>`}
+</script>

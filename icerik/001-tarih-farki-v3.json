@@ -1,0 +1,219 @@
+{
+ "id": "001-tarih-farki-v3",
+ "sahneler": [
+  {
+   "metin": "Dur, atma! Önce tarihin adına bak.",
+   "vurgu": [
+    "atma"
+   ],
+   "klip": [
+    {
+     "id": 7921985,
+     "url": "https://videos.pexels.com/video-files/7921985/7921985-hd_1920_1080_24fps.mp4",
+     "bas": 0.6,
+     "odak": 0.45
+    },
+    {
+     "id": 7921985,
+     "url": "https://videos.pexels.com/video-files/7921985/7921985-hd_1920_1080_24fps.mp4",
+     "bas": 5,
+     "odak": 0.5
+    }
+   ]
+  },
+  {
+   "metin": "Çünkü paketlerde iki farklı tarih var",
+   "vurgu": [
+    "iki"
+   ],
+   "klip": [
+    {
+     "id": 29846459,
+     "bas": 0.5,
+     "odak": 0.2,
+     "isik": 1.1,
+     "url": "https://videos.pexels.com/video-files/29846459/12817262_2560_1440_60fps.mp4"
+    },
+    {
+     "id": 29846460,
+     "bas": 0.3,
+     "odak": 0.7,
+     "isik": 1.1,
+     "url": "https://videos.pexels.com/video-files/29846460/12817216_2560_1440_60fps.mp4"
+    }
+   ]
+  },
+  {
+   "metin": "ve çoğumuz ikisini aynı sanıyor.",
+   "vurgu": [
+    "aynı"
+   ],
+   "klip": [
+    {
+     "id": 5993519,
+     "bas": 1.5,
+     "odak": 0.4,
+     "isik": 1.15,
+     "url": "https://videos.pexels.com/video-files/5993519/5993519-hd_1920_1080_30fps.mp4"
+    }
+   ]
+  },
+  {
+   "metin": "Son tüketim tarihi yazıyorsa, bunun şakası yok.",
+   "vurgu": [
+    "şakası"
+   ],
+   "klip": [
+    {
+     "id": 5657924,
+     "url": "https://videos.pexels.com/video-files/5657924/5657924-uhd_2732_1440_30fps.mp4",
+     "bas": 1,
+     "odak": 0.72
+    },
+    {
+     "id": 5657924,
+     "url": "https://videos.pexels.com/video-files/5657924/5657924-uhd_2732_1440_30fps.mp4",
+     "bas": 3,
+     "odak": 0.0,
+     "zum": 1.1,
+     "odak_y": 0.45
+    }
+   ],
+   "kart": {
+    "ust": "Son tüketim tarihi",
+    "ana": "30.12.26",
+    "renk": "#d8281c",
+    "sahne": 2,
+    "damga": "GEÇTİYSE YEME",
+    "damga_sahne": 1,
+    "damga_kelime": 3
+   }
+  },
+  {
+   "metin": "Et, balık, süt. Günü geçtiyse yeme.",
+   "vurgu": [
+    "yeme"
+   ],
+   "klip": [
+    {
+     "id": 5657924,
+     "url": "https://videos.pexels.com/video-files/5657924/5657924-uhd_2732_1440_30fps.mp4",
+     "bas": 7,
+     "odak": 0.62,
+     "zum": 1.15
+    },
+    {
+     "id": 29846460,
+     "url": "https://videos.pexels.com/video-files/29846460/12817216_2560_1440_60fps.mp4",
+     "bas": 0.2,
+     "odak": 0.1,
+     "isik": 1.1
+    },
+    {
+     "id": 5657924,
+     "url": "https://videos.pexels.com/video-files/5657924/5657924-uhd_2732_1440_30fps.mp4",
+     "bas": 30,
+     "odak": 0.72
+    }
+   ]
+  },
+  {
+   "metin": "Ama tavsiye edilen tüketim tarihi yazıyorsa,",
+   "vurgu": [
+    "tavsiye"
+   ],
+   "klip": [
+    {
+     "id": 5103995,
+     "bas": 1,
+     "odak": 0.75,
+     "url": "https://videos.pexels.com/video-files/5103995/5103995-uhd_2560_1440_30fps.mp4"
+    }
+   ],
+   "kart": {
+    "ust": "Tavsiye edilen tüketim tarihi",
+    "ana": "30.12.26",
+    "renk": "#16834a",
+    "sahne": 3,
+    "damga": "HEMEN ATMA",
+    "damga_sahne": 2,
+    "damga_kelime": 5
+   }
+  },
+  {
+   "metin": "o, ürünün tadıyla ve kalitesiyle ilgili.",
+   "vurgu": [
+    "kalitesiyle"
+   ],
+   "klip": [
+    {
+     "id": 6289336,
+     "bas": 0.5,
+     "url": "https://videos.pexels.com/video-files/6289336/6289336-hd_1080_1920_25fps.mp4"
+    }
+   ]
+  },
+  {
+   "metin": "Paketi sağlamsa, doğru saklandıysa, hemen çöpe atman gerekmez.",
+   "vurgu": [
+    "gerekmez"
+   ],
+   "klip": [
+    {
+     "id": 7525301,
+     "bas": 1,
+     "odak": 0.42,
+     "url": "https://videos.pexels.com/video-files/7525301/7525301-hd_1920_1080_25fps.mp4"
+    },
+    {
+     "id": 6289336,
+     "bas": 4,
+     "zum": 1.15,
+     "url": "https://videos.pexels.com/video-files/6289336/6289336-hd_1080_1920_25fps.mp4"
+    },
+    {
+     "id": 7525301,
+     "bas": 5,
+     "odak": 0.48,
+     "zum": 1.2,
+     "url": "https://videos.pexels.com/video-files/7525301/7525301-hd_1920_1080_25fps.mp4"
+    }
+   ]
+  },
+  {
+   "metin": "Kokusu ya da rengi değiştiyse, yine de yeme.",
+   "vurgu": [
+    "yeme"
+   ],
+   "klip": [
+    {
+     "id": 7921985,
+     "url": "https://videos.pexels.com/video-files/7921985/7921985-hd_1920_1080_24fps.mp4",
+     "bas": 11.5,
+     "odak": 0.5,
+     "zum": 1.1
+    }
+   ]
+  },
+  {
+   "metin": "Şimdi dolabını aç. Seninkinde hangisi yazıyor?",
+   "vurgu": [
+    "hangisi"
+   ],
+   "klip": [
+    {
+     "id": 9032882,
+     "bas": 0.5,
+     "url": "https://videos.pexels.com/video-files/9032882/9032882-uhd_1440_2560_24fps.mp4"
+    },
+    {
+     "id": 9032882,
+     "bas": 5,
+     "zum": 1.15,
+     "odak": 0.6,
+     "url": "https://videos.pexels.com/video-files/9032882/9032882-uhd_1440_2560_24fps.mp4"
+    }
+   ]
+  }
+ ]
+}
