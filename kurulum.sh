@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Seslendirme aracını ve Türkçe sesi (fahrettin, CC0 lisanslı) indirir.
+# Seslendirme araçlarını kurar. EMA Lightning (Apache-2.0) ilk kullanımda iner; Piper fahrettin sesi (CC0) yedektir.
 set -euo pipefail
 cd "$(dirname "$0")"
-pip install -q piper-tts numpy
+pip install -q onnxruntime normalizer-tr piper-tts numpy
 [ -f ses/tr_TR-fahrettin-medium.onnx ] && exit 0
 mkdir -p ses
 T=$(mktemp -d)

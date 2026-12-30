@@ -1,22 +1,24 @@
 """Kullanım: python3 uret.py icerik/001-tarih-farki.json  ->  cikti/<id>.mp4 + <id>.jpg"""
-import json,sys,subprocess,wave,warnings,shutil
+import os,json,sys,subprocess,wave,warnings,shutil
 from pathlib import Path
 import numpy as np
 warnings.filterwarnings("ignore")
-from piper import PiperVoice,SynthesisConfig
-K=Path(__file__).resolve().parent; SR=22050; FPS=30
-z=json.loads(Path(sys.argv[1]).read_text()); C=K/"cikti"; G=C/"gecici"
+import ses as sesler
+K=Path(__file__).resolve().parent; FPS=30
+z=json.loads(Path(sys.argv[1]).read_text()); C=Path(os.environ.get("CIKTI") or K/"cikti"); G=C/"gecici"
 shutil.rmtree(G,ignore_errors=True); G.mkdir(parents=True)
-v=PiperVoice.load(str(K/"ses/tr_TR-fahrettin-medium.onnx"))
+v=sesler.ac(os.environ.get("SES") or json.loads((K/"ayarlar.json").read_text())["ses"])
+SR=None
 def oku(m):
-    a=np.concatenate([c.audio_float_array for c in v.synthesize(m,SynthesisConfig(length_scale=.92))])
-    i=np.where(abs(a)>.012)[0]; return a[max(0,i[0]-200):i[-1]+900]
+    global SR
+    a,SR,kb=v.oku(m); i=np.where(abs(a)>.012)[0]; p=max(0,i[0]-SR//110)
+    return a[p:i[-1]+SR//24],kb and [max(0,x-p/SR) for x in kb]
 t=.12; ses=[]; vurus=[]
 for s in z["sahneler"]:
     s["bas"]=0 if not ses else t-.12; s["parca"]=[]
     for m in s["metin"]:
-        a=oku(m); d=len(a)/SR; ses.append((t,a)); ws=m.split(); L=[len(w)+2 for w in ws]; k=[];c=0
-        for w,l in zip(ws,L): k.append({"w":w,"bas":t+d*c/sum(L)}); c+=l
+        a,kb=oku(m); d=len(a)/SR; ses.append((t,a)); ws=m.split(); L=[len(w)+2 for w in ws]; k=[];c=0
+        for j,(w,l) in enumerate(zip(ws,L)): k.append({"w":w,"bas":t+(kb[j] if kb else d*c/sum(L))}); c+=l
         s["parca"].append({"bas":t,"kelime":k}); t+=d+.13
     t+=.12; s["son"]=t-.12; vurus.append(s["bas"])
 sure=t+.9; z["sahneler"][-1]["son"]=sure; z["sure"]=sure
@@ -34,7 +36,7 @@ for i in range(int(sure/bt*2)):
     if i%2: koy(mz,at,.07*hat)
     f=nota[i//8%4]*(2 if i%8 in(3,6) else 1)*2
     if i%8 in(0,3,5,6): koy(mz,at,.28*np.sin(2*np.pi*f*q)*np.exp(-q*7))
-for b in vurus[1:]: koy(mz,b,.35*np.convolve(rng.normal(size=5000),np.ones(12)/12,"same")*np.hanning(5000))
+for b in vurus[1:]: koy(mz,b,.35*np.convolve(rng.normal(size=int(.23*SR)),np.ones(SR//1800)/(SR//1800),"same")*np.hanning(int(.23*SR)))
 y=np.clip(x+mz*.26,-1,1)
 with wave.open(str(G/"ses.wav"),"wb") as w: w.setparams((1,2,SR,0,"NONE","")); w.writeframes((y*32000).astype("<i2").tobytes())
 (G/"zaman.json").write_text(json.dumps(z,ensure_ascii=False)); print(f"süre {sure:.1f} sn")

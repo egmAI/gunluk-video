@@ -1,0 +1,12 @@
+[
+  {
+    "id": "001-tarih-farki",
+    "konu": "Son tüketim tarihi ile tavsiye edilen tüketim tarihi farkı",
+    "uretim": "2026-12-31",
+    "yayin": "2027-01-01T10:00",
+    "durum": "taslak",
+    "sha256": "4344350d2da96858ee83703d1d3e98e16fb3dc52275a0e2e951d216a1432a47b",
+    "metricool": "-5118946862590900841",
+    "kaynaklar": ["https://www.diken.com.tr/?p=1687242"]
+  }
+]
