@@ -56,6 +56,7 @@ def civ(sd):
     for j in range(r.integers(2,5)):
         q=np.arange(int(.065*SR))/SR; f=r.uniform(2700,4300); y=np.sin(2*np.pi*(f*q+r.uniform(-9000,14000)*q*q))*np.sin(np.pi*q/.065)**1.5; i=int(j*.095*SR); o[i:i+len(y)]+=y
     return o
+SK=S[-2]['kelime'][-1][2]
 for ad,a,b in plan:
     if ad=='telefon':
         for o in (.3,.62): q=np.arange(int(.2*SR))/SR; koy(a+o,np.sign(np.sin(2*np.pi*155*q))*np.sin(np.pi*q/.2)**.4*(1+np.sin(2*np.pi*31*q)),.012)
@@ -64,9 +65,10 @@ for ad,a,b in plan:
         for j in range(4): koy(a+.3+j*.75+rng.uniform(0,.3),civ(j),.006,rng.uniform(-.7,.7))
     if ad=='son':
         kes=S[-1]['kelime'][2][1]
+        a=SK+2.1   # kuşlar ekranda belirince öter
         for j in range(9): 
             z=a+.05+j*(kes-a-.45)/9
-            if z>a: koy(z,civ(20+j),.012,(-.8,.7,-.3,.4,.9,-.6,.1,-.9,.5)[j])
+            if kes-a>.6 and z>a: koy(z,civ(20+j),.012,(-.8,.7,-.3,.4,.9,-.6,.1,-.9,.5)[j])
 mik=np.stack([vs,vs],1)+mz*(J.get('muzik',.0145)*kis*np.interp(t,[0,.4,son-.2,son+.8,T-.9,T],[.6,1,1,1.35,1.2,0]))[:,None]+yg*(.0060*az*(1-.3*np.clip(d,0,1)))[:,None]+fx[:n]
 sf.write(IS/'karisim.wav',mik,SR); r=lambda y:round(20*np.log10(np.sqrt(np.mean(y**2))+1e-9),1); ko=d>.8; print('konuşma sırasında dB: ses',r(vs[ko]),'müzik+ortam',r((mik-np.stack([vs,vs],1))[ko]),'| ölçü',olc,round(240/BR),'bpm')
 o=sp.run(['ffmpeg','-hide_banner','-i',str(IS/'karisim.wav'),'-af','loudnorm=I=-14:TP=-1.3:LRA=11:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; o=json.loads(o[o.rindex('{'):])
