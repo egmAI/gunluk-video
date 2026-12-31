@@ -1,8 +1,8 @@
-{"id":"001-semsiye","nesne":"semsiye","baslik":["Şemsiye","olma!"],"kapak":["ŞEMSİYE","OLMA!"],
+{"id":"001-semsiye","nesne":"semsiye","ses":"mirilti","muzik":0.022,"baslik":["Şemsiye","olma!"],"kapak":["ŞEMSİYE","OLMA!"],
 "sahneler":[
 {"kim":"kopek","soz":"Beni sadece yağmur yağınca arıyor.","plan":[["kopek",0]],"yuz":{"by":7,"kulak":4},"ara":0.35},
 {"kim":"kopek","soz":"Dün gece yine yazdı.","plan":[["telefon",0]],"ara":0.5},
-{"kim":"karga","soz":"Çünkü sen onun sevdiği değil, şemsiyesisin evlat.","plan":[["karga",0]],"ara":0.45},
+{"kim":"karga","soz":"Çünkü sen onun sevdiği değil, şemsiyesisin.","plan":[["karga",0]],"ara":0.45},
 {"kim":"kopek","soz":"Ama yanımda çok mutlu oluyor.","plan":[["iki",0]],"yuz":{"bx":9,"by":-8,"kas":0.6},"ara":0.35},
 {"kim":"karga","soz":"Yağmurda kalan şemsiyesini sever. Sen bir de güneş açınca bak.","plan":[["karga",0],["iki",0.52]],"yuz":{"kas":1},"ara":0.5},
 {"kim":"kopek","soz":"Güneş açınca, hiç yazmıyor.","plan":[["kopek",0]],"yuz":{"by":10,"kulak":7,"yas":1},"ara":0.5},
