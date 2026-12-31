@@ -1,0 +1,13 @@
+{"id":"002-kapi","nesne":"asansor","baslik":["Kapıyı","bırak!"],"kapak":["KAPIYI","BIRAK!"],"telefon":{"saat":"23:47","alt":"Perşembe","ad":"O","satir":["Biraz zaman ver.","8 ay önce"]},
+"sahneler":[
+{"kim":"kopek","duygu":"kirgin","soz":"Ne geliyor, ne gidiyor.","plan":[["kopek",0]],"yuz":{"by":7,"kulak":4},"ara":0.55},
+{"kim":"kopek","duygu":"kirgin","soz":"Dedi ki, biraz zaman ver. Sekiz ay oldu.","plan":[["telefon",0]],"ara":0.7},
+{"kim":"karga","duygu":"gercek","soz":"Asansörün kapısında duran birini gördün mü hiç?","plan":[["karga",0]],"ara":0.55},
+{"kim":"kopek","duygu":"savunma","soz":"Gördüm. Ne biniyor, ne iniyor.","plan":[["iki",0]],"yuz":{"bx":9,"by":-6,"kas":0.5},"ara":0.6},
+{"kim":"karga","duygu":"ogut","soz":"O orada durdukça, asansör bir yere gitmez.","plan":[["asansor",0]],"ara":0.8},
+{"kim":"kopek","duygu":"aci","soz":"Ama kapı kapanırsa çok üzülürüm.","plan":[["kopek",0]],"yuz":{"by":10,"kulak":7,"yas":1},"ara":0.7},
+{"kim":"karga","duygu":"gercek","soz":"Üzülürsün. Ama bak, sekiz aydır aynı kattasın.","plan":[["karga",0],["iki",0.45]],"yuz":{"kas":0.5},"ara":0.7},
+{"kim":"kopek","duygu":"aci","soz":"Peki, ne diyeyim ona?","plan":[["kopek",0]],"yuz":{"bx":8,"by":-8,"kas":1},"ara":0.6},
+{"kim":"karga","duygu":"kapanis","soz":"“Ben yukarı çıkıyorum” de. Gelecek olan, adımını atar.","oku":"Ben yukarı çıkıyorum, de. Gelecek olan, adımını atar.","plan":[["karga",0],["yukari",0.2],["iki",0.66]],"yuz":{"kas":0.5},"ara":2.7},
+{"kim":"karga","duygu":"kapanis","soz":"Herkes öter, sen kimi dinlediğine bak.","plan":[["son",0]],"ara":2.0}
+]}

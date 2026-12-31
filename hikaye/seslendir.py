@@ -20,7 +20,7 @@ def sec(s):
         if not w: continue
         bz=difflib.SequenceMatcher(None,hd,''.join(sade(x.word) for x in w)).ratio(); e=librosa.feature.rms(y=a,frame_length=1920,hop_length=480)[0]; kon=(e>.06*np.percentile(e,95)).sum()*.01; tm=hece(s['soz'])/kon
         p=librosa.pyin(q,fmin=55,fmax=520,sr=16000,hop_length=320)[0]; p=p[~np.isnan(p)]; od=np.median(p); cn=12*np.log2(np.percentile(p,90)/np.percentile(p,10))
-        pu=14*max(0,.97-bz)+1.6*abs(np.log2(tm/TEMPO[s['kim']]))+3*max(0,abs(np.log2(od/ORTA[s['kim']]))-.08)-.05*min(cn,12)
+        pu=14*max(0,.97-bz)+1.6*abs(np.log2(tm/TEMPO[s['kim']]))+3*max(0,abs(np.log2(od/ORTA[s['kim']]))-.08)-.12*min(cn,13)
         if iyi is None or pu<iyi[0]: iyi=(pu,a,tm,od,cn,f.name[-5])
     pu,a,tm,od,cn,no=iyi; h=float(np.clip(TEMPO[s['kim']]/tm,.95,1.06))*s.get('hiz',1); print('okuma',no,'tempo %.1f perde %.0f canlılık %.1f hız x%.2f'%(tm,od,cn,h),flush=True); return a,h
 def es_ver(a,kel,kim):
