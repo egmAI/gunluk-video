@@ -203,9 +203,29 @@ def kur(i):
         else:
             ic[0].location=(0,0,.81); t0=sb.get('damga_an',L*.62); y=yum(u,t0-.12,t0); goster(ic[1],u>t0-.12); ic[1].location=(.28,-.03-1.6*(1-y),.31); ic[1].rotation_euler=(0,.16,0); ic[1].scale=(1+.8*(1-y),)*3
         kamera(ara((-.9,-14.6,-1.7),(.5,-13.4,-2.0),yum(p)),(0,-2.7,Z0+(.75 if tip!='adim' and tip!='liste' else 1.15)),(0,-2.9,Z0+.8),1.0)
+def kapak():   # ayrı kapak: üstte üç boyutlu başlık, altta Amca
+    kp=J['kapak']; kur(int(.9*FPS)); goster(ELK,bool(kp.get('kutu',True)))
+    for o in COL.objects:
+        if o.parent is None and o.name.split('.')[0] in('caydanlik','kavanoz','saat','nazar'): goster(o,False)
+        if o.parent is None and o.type in('MESH','CURVE') and o.location.y>3.9 and o.location.z>.8 and o.dimensions.z<2: o.hide_render=True
+    for o in (o for o in COL.objects if o.parent is None and o.name.startswith('tup') and o.matrix_world.to_translation().y==0):
+        if min(v.co.y for v in o.data.vertices)>3.9: o.hide_render=True
+    P=dict(P0,agiz=.62,dar=.1,gul=.75,kas=0,kasy=.95,kapak=-.08,bak=[.0,.10],bas=[-.05,.03,-.05]); coz(P0,0.); bagla(ELK,CAYK); coz(P,.9,(-.02,-.06),1.,.90)
+    fo=bpy.data.fonts.load(F)
+    def yazi(t,en,boy,x,z,m,der,by=0.):
+        cu=bpy.data.curves.new('yz','FONT'); cu.font=fo; cu.body=t; cu.align_x='CENTER'; cu.extrude=der; cu.bevel_depth=.007; cu.offset=-.011; cu.bevel_resolution=4; cu.materials.append(m); o=bpy.data.objects.new('yz',cu); COL.objects.link(o); bpy.context.view_layer.update(); k=min(en/o.dimensions.x,boy/o.dimensions.y); o.scale=(k,k,k); o.rotation_euler=(math.pi/2,0,0); o.location=(x,by,z); return o
+    for o in COL.objects:
+        if o.type=='LIGHT' and o.location.y>1.5: o.data.energy*=.12 if o.location.x>-2 and o.location.z>4 else .55
+    DV.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value=(.022,.125,.13,1)
+    ME=mat('emayek',(1,.30,.0),Roughness=.5,Coat_Weight=.1,Emission_Color=(1,.27,.0,1),Emission_Strength=.22); MK=mat('kremk',(.92,.86,.72),Roughness=.5,Emission_Color=(1,.93,.78,1),Emission_Strength=.40)
+    z=kp.get('z',2.80); yazi(kp['buyuk'],3.5,1.22,.02,z,ME,.10,1.3)
+    for q,s_ in enumerate(kp['satir']): yazi(s_,3.7,.52,.02,z-.70-.64*q,MK,.05,1.3)
+    alan((-1.5,-4.5,4.6),(0,1.3,1.6),95,(3,2),(1,.93,.82)).data.energy=30
+    kamera((.15,-15.6,.45),(.02,-.3,.62),(0,-1.0,.0),3.)
 r=S.render; r.engine='CYCLES'; gen=int(AR[3]) if len(AR)>3 else 720; r.resolution_x,r.resolution_y=gen,gen*16//9; r.resolution_percentage=100; c=S.cycles; c.device='CPU'; c.samples=int(AR[4]) if len(AR)>4 else 16; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.transmission_bounces=7; c.transparent_max_bounces=6; c.caustics_refractive=False; c.caustics_reflective=False; c.use_adaptive_sampling=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.15; r.use_persistent_data=True; r.image_settings.color_mode='RGB'; r.image_settings.compression=30
 c.max_bounces=int(os.environ.get('SEK','8')); c.diffuse_bounces=2; c.glossy_bounces=3; c.transmission_bounces=8; c.adaptive_threshold=float(os.environ.get('ESIK','.03')); c.adaptive_min_samples=6; c.denoising_quality=os.environ.get('DN','BALANCED')
 if __name__=='canli':
+    if AR[2]=='kapak': kapak(); r.filepath=AR[5]; bpy.ops.render.render(write_still=True); sys.exit()
     li=sorted(range(N),key=lambda q:(q%8!=0,q%4!=0,q%2!=0,q)) if AR[2]=='hepsi' else [int(x) for x in AR[2].split(',')]; bas=time.time()
     for i in li:
         y=(KF if AR[2]=='hepsi' else IS)/f'{"" if AR[2]=="hepsi" else "d"}{i:05d}.png'
