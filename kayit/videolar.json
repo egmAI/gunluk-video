@@ -97,5 +97,89 @@
     "kaynaklar": [
       "özgün metin"
     ]
+  },
+  {
+    "id": "005-kapak",
+    "konu": "Sevgilinin telefonunu gizlice karıştırmak (fırındaki kek)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-04T10:00",
+    "durum": "planlandi",
+    "sha256": "7d4e932b61be301f2fc36a55d623b080e866690af189373de84ff6f389ea3244",
+    "metricool": "3652157268675872512,-4878340084803942066",
+    "kaynaklar": [
+      "özgün metin"
+    ]
+  },
+  {
+    "id": "006-soba",
+    "konu": "Yanında yorulduğun kişi (sızdıran soba)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-05T10:00",
+    "durum": "planlandi",
+    "sha256": "75ed81aa1eda752586a3475d207b238eba417a0f9d996243be75f273ada76572",
+    "metricool": "9084499158386557123,-44787456193181831",
+    "kaynaklar": [
+      "özgün metin"
+    ]
+  },
+  {
+    "id": "007-radyo",
+    "konu": "Seni seviyorum diyemeyen baba (eski radyo)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-06T10:00",
+    "durum": "planlandi",
+    "sha256": "aa8a3d9200911d1a4cbaa8bebe0a82f470758c67014db7615b040da0a5ff0cd6",
+    "metricool": "9034368818343919831,-2281074332095790780",
+    "kaynaklar": [
+      "özgün metin"
+    ]
+  },
+  {
+    "id": "008-kurye",
+    "konu": "Sırrı yayan arkadaş (kurye)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-07T10:00",
+    "durum": "planlandi",
+    "sha256": "086ab515407b9cddd9aab0ce1733e3241bab87b49e83f5f96af265a7c9e60e4b",
+    "metricool": "3723510272280905976,6858254492506735057",
+    "kaynaklar": [
+      "özgün metin"
+    ]
+  },
+  {
+    "id": "009-pazar",
+    "konu": "Yalnız kalmamak için her şeye razı olmak (akşam pazarı)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-08T10:00",
+    "durum": "planlandi",
+    "sha256": "262bf9d661c8be5b3ef4bf2226882a89d3338ee813dd7e53933090e1784ba5cd",
+    "metricool": "-1378696853946873080,5428166198730049135",
+    "kaynaklar": [
+      "özgün metin"
+    ]
+  },
+  {
+    "id": "010-sira",
+    "konu": "Geç kalmışlık hissi (banka sırası)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-09T10:00",
+    "durum": "planlandi",
+    "sha256": "f9054c290d1c0dd396800d41826112a6840c4a3f568c86cbb72a2cce1e314c9e",
+    "metricool": "-268157439133725630,4379761716223757234",
+    "kaynaklar": [
+      "özgün metin"
+    ]
+  },
+  {
+    "id": "011-priz",
+    "konu": "Herkese yetişip patlamak (çoklu priz, sigorta)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-10T10:00",
+    "durum": "planlandi",
+    "sha256": "3836ea2836fb84ebff4a426356f346b56991dcd34477ed7be7cba2d914faff39",
+    "metricool": "-6903933502559992098,-5365338564930418369",
+    "kaynaklar": [
+      "özgün metin"
+    ]
   }
 ]
