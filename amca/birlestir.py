@@ -82,7 +82,7 @@ for c in range(int(T/(8*vr))+1):
     for q,m in BAS: ekle(mz,(c*8+q)*vr,nt(m,1.4,.1),.42)
     for q in range(8): ekle(mz,(c*8+q)*vr,tok(),.10 if q%2 else .20)
 mz=mz[:n]; fx=fx[:n]; mz*=np.minimum(1,np.arange(n)/SR/.4)*np.clip((T-np.arange(n)/SR)/.5,0,1)
-z=np.sqrt(np.convolve(v*v,np.ones(4800)/4800,'same')); kis=np.convolve(np.clip(z/.04,0,1),np.ones(9600)/9600,'same'); mz*=.038/np.sqrt(np.mean(mz**2))*(1-.62*kis)
+z=np.sqrt(np.convolve(v*v,np.ones(4800)/4800,'same')); kis=np.convolve(np.clip(z/.04,0,1),np.ones(9600)/9600,'same'); mz*=.026/np.sqrt(np.mean(mz**2))*(1-.62*kis)
 gec=int(.011*SR); L=v+fx*.55+mz; R=v+fx*.5+np.r_[np.zeros(gec),mz[:-gec]]*.95; sf.write(IS/'karisim.wav',np.stack([L,R],1)*.7,SR)
 o=sp.run(['ffmpeg','-hide_banner','-i',IS/'karisim.wav','-af','loudnorm=I=-14:TP=-1.2:LRA=9:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; o=json.loads(o[o.rindex('{'):])
 ln=f"loudnorm=I=-14:TP=-1.2:LRA=9:measured_I={o['input_i']}:measured_TP={o['input_tp']}:measured_LRA={o['input_lra']}:measured_thresh={o['input_thresh']}:offset={o['target_offset']}:linear=true"
