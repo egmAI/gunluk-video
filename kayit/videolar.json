@@ -36,5 +36,18 @@
       "https://www.karar.com/sehir-haberleri/ankara-itfaiyesinden-yeni-uyari-alev-alan-yaga-su-dokulmemeli-1941309",
       "https://www.fire.nsw.gov.au/gallery/files/pdf/translated_factsheets/turkish/pdf/33_kitchen_fire_safety.pdf"
     ]
+  },
+  {
+    "id": "004-otel-kimlik",
+    "konu": "Oteller kimlik fotokopisi alamaz, kimliği görüp bilgileri kaydeder",
+    "uretim": "2026-12-31",
+    "yayin": "2027-01-07T10:00",
+    "durum": "taslak",
+    "sha256": "2e14b5cb840d43dfc936f5e1e5c0345ec6e1dd179f0504507c63887a4e903131",
+    "metricool": "-3462944841957225537",
+    "kaynaklar": [
+      "https://www.hukukihaber.net/kimligi-gormek-yeter-ilke-kararinin-birinci-yilinda-kimlik-fotokopisi",
+      "https://medyascope.tv/2025/12/09/resmi-gazetede-yayimlandi-otellerde-kimlik-fotokopisi-alinmayacak/"
+    ]
   }
 ]
