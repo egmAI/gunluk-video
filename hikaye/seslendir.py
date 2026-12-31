@@ -4,7 +4,7 @@ from pathlib import Path
 from scipy.signal import resample_poly
 K=Path(__file__).resolve().parent; J=json.loads(Path(sys.argv[1]).read_text()); O=Path(sys.argv[2]); O.mkdir(parents=True,exist_ok=True)
 sade=lambda s: re.sub(r'[^a-zçğıöşü0-9]','',s.replace('İ','i').replace('I','ı').lower())
-def anahtar(s): return O/f"soz-{hashlib.sha1((s['kim']+s['soz']+str(s.get('tohum',5))).encode()).hexdigest()[:10]}.wav"
+def anahtar(s): return O/f"soz-{hashlib.sha1((s['kim']+s['soz']+s.get('ton','')+str(s.get('tohum',5))).encode()).hexdigest()[:10]}.wav"
 gerek=[s for s in J['sahneler'] if not anahtar(s).exists()]
 if gerek:
     import torch; torch.jit.script=lambda f=None,*a,**k: f
@@ -12,19 +12,19 @@ if gerek:
     from huggingface_hub import snapshot_download
     m=VoxCPM.from_pretrained(snapshot_download('openbmb/VoxCPM2',revision='7936080b41163874f38610f46f438e2c0757f9fd'),load_denoiser=False,optimize=False)
     import librosa
-    perde=lambda w,sr: float(np.nanmedian(librosa.pyin(librosa.resample(np.asarray(w,'float32'),orig_sr=sr,target_sr=16000),fmin=50,fmax=350,sr=16000)[0]))
-    ORTA={'karga':108,'kopek':170}; TARZ={'karga':'(very deep low voice, slow, calm, warm)','kopek':''}   # karakterin perdesi cümleden cümleye kaymasın
+    perde=lambda w,sr: float(np.nanmedian(librosa.pyin(librosa.resample(np.asarray(w,'float32'),orig_sr=sr,target_sr=16000),fmin=45,fmax=260 if s['kim']=='karga' else 550,sr=16000)[0]))
+    ORTA={'karga':84,'kopek':300}; TARZ={'karga':'very deep, calm, slow, strong emphasis','kopek':'hurt, trembling, expressive'}   # karakterin perdesi cümleden cümleye kaymasın
     for s in gerek:
         iyi=None
         for d in range(5):
-            torch.manual_seed(s.get('tohum',5)+d*11); w=m.generate(text=TARZ[s['kim']]+s['soz'],reference_wav_path=str(K/f"ses/{s['kim']}.wav")); r=m.tts_model.sample_rate; f=perde(w,r); u=len(w)/r/len(s['soz']); fark=abs(np.log2(f/ORTA[s['kim']]))+(1 if not .035<u<.13 else 0)
+            torch.manual_seed(s.get('tohum',5)+d*11); w=m.generate(text='('+s.get('ton',TARZ[s['kim']])+')'+s['soz'],reference_wav_path=str(K/f"ses/{s['kim']}.wav")); r=m.tts_model.sample_rate; f=perde(w,r); u=len(w)/r/len(s['soz']); fark=abs(np.log2(f/ORTA[s['kim']]))+(1 if not .035<u<.13 else 0)
             if iyi is None or fark<iyi[0]: iyi=(fark,w,f)
             if fark<.19: break
         sf.write(anahtar(s),iyi[1],r); print('ses',s['kim'],round(len(iyi[1])/r,2),'sn, perde',round(iyi[2]),'deneme',d+1,flush=True)
 from faster_whisper import WhisperModel
 W=WhisperModel('small',device='cpu',compute_type='int8'); t=.35; satir=[]; sr=48000; par=[np.zeros(int(t*sr),'float32')]
 for s in J['sahneler']:
-    h={'kopek':.88}.get(s['kim'],1)*s.get('hiz',1); f=anahtar(s); g=O/'hiz.wav'; sp.run(['ffmpeg','-v','error','-y','-i',str(f),'-af',f'atempo={h}',str(g)],check=True)
+    h=s.get('hiz',1); f=anahtar(s); g=O/'hiz.wav'; sp.run(['ffmpeg','-v','error','-y','-i',str(f),'-af',f'atempo={h}',str(g)],check=True)
     a,sr0=sf.read(g,dtype='float32'); a=resample_poly(a,sr,sr0).astype('float32') if sr0!=sr else a
     e=np.sqrt(np.convolve(a*a,np.ones(960)/960,'same')); k=np.where(e>.012)[0]; a=a[max(0,k[0]-int(.03*sr)):k[-1]+int(.12*sr)]; a[-960:]*=np.linspace(1,0,960); a=a*(.075/np.sqrt(np.mean(a[np.abs(a)>.01]**2))); sure=len(a)/sr
     seg,_=W.transcribe(resample_poly(a,1,3).astype('float32'),language='tr',word_timestamps=True); duy=[w for g in seg for w in g.words]; kel=s['soz'].split(); A=[sade(w) for w in kel]; B=[sade(w.word) for w in duy]; z=[None]*len(kel); son=0
