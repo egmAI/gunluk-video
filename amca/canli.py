@@ -163,7 +163,14 @@ ELK=bos('elk',(0,0,0));
 for c in KA.children: q=c.copy(); COL.objects.link(q); q.parent=ELK
 ELK.location=(cay.matrix_world.translation.x+.06,cay.matrix_world.translation.y-.10,cay.matrix_world.translation.z-.22+.80); ELK.scale=(.66,)*3; ELK.rotation_euler=(0,0,.10); bagla(ELK,GOV)
 if any(q.get('ocak') or q['sablon']=='ocak' for q in SAH): exec(compile((KOKD/'ocak.py').read_text(),'ocak.py','exec'))
-ELDE=J.get('elde','kutu')=='kutu'
+ELDE=J.get('elde','kutu')!='yok'
+if J.get('elde')=='kimlik' or any(q['sablon']=='kimlik' for q in SAH):
+    exec(compile((KOKD/'kimlik.py').read_text(),'kimlik.py','exec'))
+    if J.get('elde')=='kimlik':
+        yr=ELK.matrix_world.copy()
+        for c in list(ELK.children): bpy.data.objects.remove(c)
+        for c in KML.children:
+            if c.type=='MESH': q=c.copy(); COL.objects.link(q); q.parent=ELK; q.matrix_parent_inverse=Matrix.Translation((.0,0,-.36))@Matrix.Scale(.95,4)
 def kamera(yer,hd,odak=None,f=.6,lens=70): cm.lens=lens; co.location=yer; co.rotation_euler=(Vector(hd)-Vector(yer)).to_track_quat('-Z','Y').to_euler(); cm.dof.focus_distance=(Vector(odak or hd)-Vector(yer)).length; cm.dof.aperture_fstop=f
 ara=lambda a,b,q: tuple(x+(y-x)*q for x,y in zip(a,b))
 def kur(i):
@@ -188,6 +195,7 @@ def kur(i):
         elif tip=='anlat' and sb.get('ocak'): kamera(ara((-2.2,-13.2,-.8),(-1.3,-12.4,-.9),yum(p)),(.05,-.3,-1.85),(0,-1.6,-1.),1.2)
         elif tip=='anlat': kamera(ara((-2.1,-10.3,-.35),(-1.5,-9.7,-.3),yum(p)),(.36,-.4,-.80),(0,-1.0,0))
         else: kamera(ara((1.5,-11.4,-.45),(.6,-12.8,-.5),yum(p)),(.05,-.4,-1.38),(0,-1.0,-.2))
+    if tip=='kimlik': kimlik_kur(u,L,s)
     if tip=='ocak': ocak_kur(sb['hal'],t,u,L,s)
     elif sb.get('ocak'): ocak_kur(sb['ocak'],t,u,L,s,tuple(sb.get('ocak_yer',(.0,-3.0,Z0))),sb.get('ocak_ol',.74),False)
     if tip=='buyutec':
