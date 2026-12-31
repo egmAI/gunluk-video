@@ -23,5 +23,18 @@
       "https://gs1.org/prefixes",
       "https://ticaret.gov.tr/haberler/fiyat-etiketinde-yerli-uretim-logosu-kullanimina-iliskin-teblig-yayimlanarak-yu"
     ]
+  },
+  {
+    "id": "003-yag-yangini",
+    "konu": "Tavada alev alan yağa su dökülmez, kapağı örtülür",
+    "uretim": "2026-12-31",
+    "yayin": "2027-01-04T10:00",
+    "durum": "taslak",
+    "sha256": "8c21bd2ad11069389c1571082cd72d0439cce3a0ded306c3a79666155f80415f",
+    "metricool": "4287737401251021351",
+    "kaynaklar": [
+      "https://www.karar.com/sehir-haberleri/ankara-itfaiyesinden-yeni-uyari-alev-alan-yaga-su-dokulmemeli-1941309",
+      "https://www.fire.nsw.gov.au/gallery/files/pdf/translated_factsheets/turkish/pdf/33_kitchen_fire_safety.pdf"
+    ]
   }
 ]
