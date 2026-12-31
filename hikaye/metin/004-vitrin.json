@@ -1,0 +1,12 @@
+{"id":"004-vitrin","nesne":"vitrin","baslik":["Vitrine","kanma!"],"kapak":["VİTRİNE","KANMA!"],"telefon":{"saat":"00:12","alt":"Cumartesi","ad":"O","satir":["Hikâyeni izledi.","Yine ilk sırada"]},
+"sahneler":[
+{"kim":"kopek","duygu":"kirgin","soz":"Bütün hikâyelerimi ilk o izliyor.","plan":[["kopek",0]],"yuz":{"by":6,"kulak":4},"ara":0.5},
+{"kim":"kopek","duygu":"kirgin","soz":"Ama bir kere bile yazmıyor.","plan":[["telefon",0]],"ara":0.8},
+{"kim":"karga","duygu":"gercek","soz":"Gece ışığı yanan bir vitrin düşün.","plan":[["karga",0]],"ara":0.6},
+{"kim":"karga","duygu":"ogut","soz":"Önünde dururlar, bakarlar. Sonra yürüyüp giderler.","plan":[["vitrin",0]],"ara":0.9},
+{"kim":"kopek","duygu":"aci","soz":"Ben müşteri sandım. Dükkânı sabaha kadar açık tuttum.","plan":[["kopek",0]],"yuz":{"by":10,"kulak":7,"yas":1},"ara":0.8},
+{"kim":"karga","duygu":"gercek","soz":"Işık sende yanıyor. Faturayı da sen ödüyorsun.","plan":[["iki",0]],"yuz":{"kas":0.5},"ara":0.8},
+{"kim":"kopek","duygu":"savunma","soz":"Kapatırsam, bir daha bakmaz ki.","plan":[["kopek",0]],"yuz":{"bx":9,"by":-7,"kas":1},"ara":0.7},
+{"kim":"karga","duygu":"kapanis","soz":"Cama bakan çok olur. Sen, kapıyı açana bak.","plan":[["karga",0],["kapiac",0.38],["iki",0.9]],"yuz":{"kas":0.5},"ara":2.7},
+{"kim":"karga","duygu":"kapanis","soz":"Herkes öter, sen kimi dinlediğine bak.","plan":[["son",0]],"ara":2.0}
+]}

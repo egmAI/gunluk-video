@@ -22,6 +22,9 @@ Yeni videolar `hikaye/` ile yapılır; aşağıdaki Tecrübe Amca bölümleri es
 - Kapak: iki kısa satır emir cümlesi (`kapak`), altında Köpek ve benzetmenin nesnesi.
 - Kapanış ayrı ekran değildir: son konuşma bitince kamera aynı masada yavaşça Karga'ya yaklaşır, şehir aylı geceye döner. Son satırdan önceki satırda `ara` 2.7 kalsın.
 - Okuma gerçek insan konuşması gibi duygulu olur: her satıra `duygu` yaz (köpek: kirgin, savunma, aci, sevgi; karga: gercek, ogut, kapanis). Vurgu ya da es için `oku` alanı eklenir.
+- Yayın yetkisi (31 Aralık 2026, sahibinin sözü): ocaktaki 10 ücretsiz video hakkı bitene kadar bu seride gün ve saat bize ait, video başına ayrı onay gerekmez. Denetimden geçmeyen video planlanmaz. Hak bitince sahibi elle yükler. Üç projesi var: az token, toplu üretim.
+- Saat: 10:00 (ikinci seçenek 18:00). İki ağ ayrı gönderi olarak planlanır, etiketleri farklıdır: Instagram `<id>.aciklama.txt`, TikTok aynı metin, etiketleri `<id>.tiktok.txt`. İki ağda da en çok 5 etiket.
+- Yeni nesne sahnesi ve kapağı `hikaye/esya.js` içine eklenir (örnek: kap, sofra, vitrin, kapiac); diğer kodlara dokunma.
 - Üretim: `bash hikaye/yap.sh <id>`, yaklaşık 10 dakika. Ses satırlarında benzerlik .90 altındaysa ya da kelime yanlış duyuluyorsa cümleyi değiştir.
 
 ## Kalıcı kalite kuralı (sahibinin isteği)

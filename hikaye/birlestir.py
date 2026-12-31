@@ -44,7 +44,7 @@ plan=[(ad,b,plan[i+1][1] if i+1<len(plan) else T) for i,(ad,b) in enumerate(plan
 x=rng.normal(size=(n,2)); yg=np.stack([suz(x[:,c],700,7500)*.7+suz(x[:,c],150,500)*.8 for c in (0,1)],1); yg/=np.sqrt(np.mean(yg**2))
 s9=S[-2]; az=np.interp(t,[s9['bas'],s9['son']-1,son+.6],[1,.25,0]); 
 for ad,a,b in plan:
-    if ad in ('semsiye','asansor','yukari'): az*=1-.88*np.clip(np.minimum((t-a)/.12,(b-t)/.12),0,1)
+    if ad in ('semsiye','asansor','yukari','kap','sofra'): az*=1-.88*np.clip(np.minimum((t-a)/.12,(b-t)/.12),0,1)
 fx=np.zeros((n+SR*3,2)); koy=lambda a,y,g,pan=0.: fx.__setitem__(slice(int(a*SR),int(a*SR)+len(y)),fx[int(a*SR):int(a*SR)+len(y)]+np.stack([y*g*(1-pan),y*g*(1+pan)],1))
 for _ in range(int(son*9)):
     a=rng.uniform(0,son-.5)
@@ -70,6 +70,12 @@ for ad,a,b in plan:
             q=np.arange(int(.18*SR))/SR; koy(a+o+u,np.sin(2*np.pi*85*q)*np.exp(-q*28),.05)
         for o in ([] if ad=='asansor' else [2.15,2.7,3.25]):
             if a+o<b: q=np.arange(int(.9*SR))/SR; koy(a+o,(np.sin(2*np.pi*988*q)+.35*np.sin(2*np.pi*1976*q))*np.exp(-q*7),.022)
+    if ad=='kap':   # buzluk uğultusu
+        q=np.arange(int((b-a)*SR))/SR; koy(a,(np.sin(2*np.pi*50*q)+.5*np.sin(2*np.pi*100*q)+.25*np.sin(2*np.pi*150*q))*np.minimum(1,np.minimum(q,(b-a)-q)/.15),.007)
+    if ad=='sofra':   # tabağın masaya konması
+        q=np.arange(int(.5*SR))/SR; koy(a+1.1,(np.sin(2*np.pi*1870*q)+.6*np.sin(2*np.pi*3120*q)+.8*np.sin(2*np.pi*210*q))*np.exp(-q*22),.02)
+    if ad=='kapiac':   # dükkân kapısının çanı
+        for o,f in ((.5,2093),(.66,2637),(.86,2093),(1.05,2637)): q=np.arange(int(1.2*SR))/SR; koy(a+o,(np.sin(2*np.pi*f*q)+.4*np.sin(2*np.pi*f*2.76*q))*np.exp(-q*6),.014)
     if ad=='son':
         kes=S[-1]['kelime'][2][1]
         a=SK+2.1   # kuşlar ekranda belirince öter

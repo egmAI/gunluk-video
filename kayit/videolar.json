@@ -61,5 +61,17 @@
     "kaynaklar": [
       "özgün metin"
     ]
+  },
+  {
+    "id": "002-kapi",
+    "konu": "Ne gelen ne giden, zaman isteyen sevgiliyi beklemek (asansör benzetmesi)",
+    "uretim": "2026-12-31",
+    "yayin": "2027-01-01T18:00",
+    "durum": "planlandi",
+    "sha256": "b8d79a548e75bdbe45784ce51b4843fba76ed6eedd1ec7ec20a9aa79de6c921f",
+    "metricool": "3553373422230455223,2673948188350958774",
+    "kaynaklar": [
+      "özgün metin"
+    ]
   }
 ]

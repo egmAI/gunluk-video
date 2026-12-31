@@ -1,0 +1,13 @@
+{"id":"003-sofra","nesne":"kap","baslik":["Sofraya","koy!"],"kapak":["SOFRAYA","KOY!"],"muzik":0.0125,
+"sahneler":[
+{"kim":"kopek","duygu":"kirgin","soz":"Buzlukta bir kap var. Açamıyorum.","plan":[["kopek",0]],"yuz":{"by":8,"kulak":5},"ara":0.6},
+{"kim":"kopek","duygu":"aci","soz":"Üstünde annemin yazısı var. Sarma yazmış.","plan":[["kap",0]],"ara":0.9},
+{"kim":"karga","duygu":"gercek","soz":"Ne zamandır duruyor orada?","plan":[["karga",0]],"ara":0.6},
+{"kim":"kopek","duygu":"aci","soz":"O gittiğinden beri. Yersem, bitecek.","plan":[["kopek",0]],"yuz":{"by":10,"kulak":7,"yas":1},"ara":0.9},
+{"kim":"karga","duygu":"ogut","soz":"Annen onu sakla diye mi yaptı, doy diye mi?","plan":[["iki",0]],"ara":0.8},
+{"kim":"kopek","duygu":"sevgi","soz":"Doy diye. Hep, bir tane daha ye, derdi.","plan":[["kopek",0]],"yuz":{"bx":8,"by":-7,"kulak":3},"ara":0.8},
+{"kim":"karga","duygu":"gercek","soz":"Sen sarmayı değil, vedayı saklıyorsun.","plan":[["karga",0]],"ara":1.0},
+{"kim":"kopek","duygu":"sevgi","soz":"İki tabak koysam, olur mu?","plan":[["kopek",0]],"yuz":{"bx":9,"by":-9,"kas":0.8},"ara":0.7},
+{"kim":"karga","duygu":"kapanis","soz":"Olur. Birini bana koy. Anlat bakalım, nasıl bir anneydi?","plan":[["karga",0],["sofra",0.14],["iki",0.62]],"yuz":{"kas":0.5},"ara":2.7},
+{"kim":"karga","duygu":"kapanis","soz":"Herkes öter, sen kimi dinlediğine bak.","plan":[["son",0]],"ara":2.0}
+]}
