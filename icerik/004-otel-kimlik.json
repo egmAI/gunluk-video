@@ -1,23 +1,80 @@
 {
  "id": "004-otel-kimlik",
  "konu": "Oteller kimlik fotokopisi alamaz, kimliği görüp bilgileri kaydeder",
- "kancalar": ["Otelde kimliğini ver ama fotokopisini çektirme!", "Otel kimliğinin fotokopisini alamaz.", "Resepsiyonda bunu hepimiz yaptık."],
+ "kancalar": [
+  "Otelde kimliğini ver ama fotokopisini çektirme!",
+  "Otel kimliğinin fotokopisini alamaz.",
+  "Resepsiyonda bunu hepimiz yaptık."
+ ],
  "kaynaklar": [
-  {"bilgi": "KVKK'nın 06.11.2025 tarihli 2025/2120 sayılı ilke kararı, Resmî Gazete 09.12.2025/33102: konaklama tesisleri T.C. kimlik fotokopisi alamaz, kimliği görüp gerekli bilgiyi kaydetmesi yeterli", "url": "https://www.hukukihaber.net/kimligi-gormek-yeter-ilke-kararinin-birinci-yilinda-kimlik-fotokopisi"},
-  {"bilgi": "Eski fotokopilerin imhası istendi; ad, soyad ve kimlik numarası kaydı 1774 sayılı kanun gereği zorunlu", "url": "https://medyascope.tv/2025/12/09/resmi-gazetede-yayimlandi-otellerde-kimlik-fotokopisi-alinmayacak/"}
+  {
+   "bilgi": "KVKK'nın 06.11.2025 tarihli 2025/2120 sayılı ilke kararı, Resmî Gazete 09.12.2025/33102: konaklama tesisleri T.C. kimlik fotokopisi alamaz, kimliği görüp gerekli bilgiyi kaydetmesi yeterli",
+   "url": "https://www.hukukihaber.net/kimligi-gormek-yeter-ilke-kararinin-birinci-yilinda-kimlik-fotokopisi"
+  },
+  {
+   "bilgi": "Eski fotokopilerin imhası istendi; ad, soyad ve kimlik numarası kaydı 1774 sayılı kanun gereği zorunlu",
+   "url": "https://medyascope.tv/2025/12/09/resmi-gazetede-yayimlandi-otellerde-kimlik-fotokopisi-alinmayacak/"
+  }
  ],
  "aciklama": "Kişisel Verileri Koruma Kurulu'nun kararına göre otel kimliğini görüp bilgini kaydedebilir, fotokopisini alamaz. Eskiden alınanların da imha edilmesi istendi.",
- "etiketler": ["#otel", "#kimlik", "#tatil", "#kişiselveri", "#tecrübeamca"],
+ "etiketler": [
+  "#otel",
+  "#kimlik",
+  "#tatil",
+  "#kişiselveri",
+  "#tecrübeamca"
+ ],
  "elde": "kimlik",
  "sahneler": [
-  {"sablon": "giris", "soz": "Otelde kimliğini göster, ama fotokopisini çektirme!", "ifade": "ciddi"},
-  {"sablon": "efsane", "soz": "Resepsiyonda, kural böyle diyorlar değil mi? Değil!", "iddia": "Fotokopi\nzorunlu", "damga": "YANLIŞ"},
-  {"sablon": "anlat", "soz": "Kurul karar verdi: Otel kimliğini görür, bilgini kaydeder, o kadar.", "ifade": "ciddi"},
-  {"sablon": "kimlik", "soz": "Çünkü fotokopide fotoğrafın, imzan, seri numaran da gider. Kimin eline geçer, bilemezsin."},
-  {"sablon": "liste", "soz": "Şöyle de: Buyurun bakın, yazın, ama fotokopi vermiyorum.", "maddeler": ["Göster", "Yazsınlar", "Geri al"]},
-  {"sablon": "kapanis", "soz": "Peki senin kimliğinin fotokopisi, şimdiye kadar kaç otelde kaldı? Yaz bana.", "ifade": "guler"},
-  {"sablon": "imza", "soz": "Bize bunu söylemediler evlat!", "ifade": "guler", "ara": 0.9}
+  {
+   "sablon": "giris",
+   "soz": "Otelde kimliğini göster, ama fotokopisini çektirme!",
+   "ifade": "ciddi"
+  },
+  {
+   "sablon": "efsane",
+   "soz": "Resepsiyonda, kural böyle diyorlar değil mi? Değil!",
+   "iddia": "Fotokopi\nzorunlu",
+   "damga": "YANLIŞ",
+   "damga_an": 2.4
+  },
+  {
+   "sablon": "anlat",
+   "soz": "Kişisel Verileri Koruma Kurulu karar verdi: Otel kimliğini görür, kaydeder, o kadar.",
+   "ifade": "ciddi"
+  },
+  {
+   "sablon": "kimlik",
+   "soz": "Çünkü fotokopide fotoğrafın, imzan, seri numaran da gider. Kimin eline geçer, bilemezsin."
+  },
+  {
+   "sablon": "liste",
+   "soz": "Şöyle de: Buyurun bakın, yazın, ama fotokopi vermiyorum.",
+   "maddeler": [
+    "Buyurun bakın",
+    "Bilgimi yazın",
+    "Fotokopi yok"
+   ]
+  },
+  {
+   "sablon": "kapanis",
+   "soz": "Peki senin kimliğinin fotokopisi, şimdiye kadar kaç otelde kaldı? Yaz bana.",
+   "ifade": "guler"
+  },
+  {
+   "sablon": "imza",
+   "soz": "Bize bunu söylemediler evlat!",
+   "ifade": "guler",
+   "ara": 0.9
+  }
  ],
  "yaz": {},
- "kapak": {"buyuk": "ÇEKTİRME!", "satir": ["otelde kimlik", "fotokopisi"], "kutu": true}
+ "kapak": {
+  "buyuk": "ÇEKTİRME!",
+  "satir": [
+   "otelde kimlik",
+   "fotokopisi"
+  ],
+  "kutu": true
+ }
 }

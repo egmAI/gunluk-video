@@ -61,6 +61,9 @@ for k,(s,sb) in enumerate(zip(Z,SAH)):
     if tip=='buyutec': ekle(fx,b+.5,esinti(.8),.20); ekle(fx,b+1.5,tok(),.20)
     if tip=='karsilastirma': ekle(fx,b+.6,esinti(.6),.22); ekle(fx,b+1.72,tok(),.42); ekle(fx,b+1.97,tok(),.42)
     if tip=='etiket': w=next((a for q,a,_ in s['kelime'] if q.lower().startswith('yerli')),b+2); ekle(fx,w-.5,esinti(.6),.25); ekle(fx,w+.12,cin(),.26)
+    if tip=='kimlik': [ekle(fx,a+.02,tok(),.34) for q,a,_ in s['kelime'] if q.lower().startswith(('fotoğraf','imza','seri'))]
+    if tip=='efsane': ekle(fx,b+sb.get('damga_an',(s['son']-b)*.62)-.02,tok(),.60)
+    if tip in('adim','liste'): n_=len(sb['maddeler']); [ekle(fx,b+.27+q*(s['son']-b-.7)/n_,tok(),.32) for q in range(n_)]
     if tip=='ocak' or sb.get('ocak')=='alev':
         hl=sb.get('hal','alev'); d=s['son']-b; bl=lambda k,v: next((a for q,a,_ in s['kelime'] if q.lower().startswith(k)),b+v); kes=d if hl!='kapak' else min(d,bl('kapağı',.5)-b+1.45); ekle(fx,b,ates(kes),.16)
         if hl=='su': t0=max(b+.9,bl('buhar',1.4)); ekle(fx,b+.45,esinti(.5),.16); ekle(fx,t0-.05,parla(),.55)
