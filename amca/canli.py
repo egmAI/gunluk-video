@@ -67,9 +67,9 @@ def coz(P,t,kol=(0,0),sal=1.,kadeh=0.):
     e_=Euler((-.42*kadeh,.10*kadeh,-.10*kadeh)); SOL.rotation_euler=e_; CAYK.rotation_euler=e_.to_matrix().inverted().to_euler(); p=sv0-A(DIL2); koy(SOLKOL,A(DIL2)+p*(1-qw)+(p@np.array(e_.to_matrix()).T)*qw)
     GOV.rotation_euler=(.006*gur(t,.3)*sal,.011*gur(t*.7,1.)*sal,.022*gur(t*.6,2.)*sal); GOV.scale=(1+.004*math.sin(t*1.9),1+.008*math.sin(t*1.9),1)
 def poz(i,t,ifade):
-    a=float(AGZ[i]); g0,k0,ky0={'ciddi':(.12,.35,.1),'guler':(.62,0,.40)}.get(ifade,(.42,0,.25)); kir=max([0]+[1-abs(t-q)/.10 for q in KIRPMA if abs(t-q)<.10]); v=max([0]+[yum(t,x-.10,x+.08)*(1-yum(t,x+.12,x+.50)) for x,_ in VUR])
+    ix_=np.arange(len(AGZ)); a=float(np.interp(i,ix_,AGZ)); g0,k0,ky0={'ciddi':(.12,.35,.1),'guler':(.62,0,.40)}.get(ifade,(.42,0,.25)); kir=max([0]+[1-abs(t-q)/.10 for q in KIRPMA if abs(t-q)<.10]); v=max([0]+[yum(t,x-.10,x+.08)*(1-yum(t,x+.12,x+.50)) for x,_ in VUR])
     gz=.10*math.copysign(1,math.sin(t*1.3+1))*(abs(math.sin(t*.9))>.8)
-    return dict(P0,agiz=.03+a,dar=float(DAR[i])*.9,gul=g0+.12*gur(t,3),kas=k0*(1-.5*v),kasy=ky0+.75*v+.1*gur(t,5),kapak=min(1.08,.06-.10*v+kir*1.05),bak=[gz+.02*gur(t*2,7),.02*gur(t*2,9)],bas=[.03+.085*v+.035*gur(t*1.2,1)-.03*a,.045*gur(t*.9,4),-.04+.09*gur(t*.8,6)])
+    return dict(P0,agiz=.03+a,dar=float(np.interp(i,ix_,DAR))*.9,gul=g0+.12*gur(t,3),kas=k0*(1-.5*v),kasy=ky0+.75*v+.1*gur(t,5),kapak=min(1.08,.06-.10*v+kir*1.05),bak=[gz+.02*gur(t*2,7),.02*gur(t*2,9)],bas=[.03+.085*v+.035*gur(t*1.2,1)-.03*a,.045*gur(t*.9,4),-.04+.09*gur(t*.8,6)])
 # ---------- basılı işler ----------
 F=str(KOKD.parent/'sablon/font/ArchivoReel.ttf'); yz=lambda b: ImageFont.truetype(F,b); KREM=(246,238,220); KOYU=(28,44,40); SARI=(255,190,40); KIRMIZI=(196,48,36)
 def ean(d,x,y,w,h,no='8690000000005'):
@@ -201,7 +201,7 @@ def kur(i):
         elif tip in('adim','liste'):
             for q,c_ in enumerate(ic): t0=.15+q*(L-.7)/len(ic); y=yay(u-t0); goster(c_,u>t0); c_.location=(0,-.02-.9*(1-min(1,y)),c_['z']); c_.rotation_euler=(.5*(1-y),0,0)
         else:
-            ic[0].location=(0,0,.81); t0=sb.get('damga_an',L*.62); y=yum(u,t0-.12,t0); goster(ic[1],u>t0-.12); ic[1].location=(.28,-.03-1.6*(1-y),.36); ic[1].rotation_euler=(0,.16,0); ic[1].scale=(1+.8*(1-y),)*3
+            ic[0].location=(0,0,.81); t0=sb.get('damga_an',L*.62); y=yum(u,t0-.12,t0); goster(ic[1],u>t0-.12); ic[1].location=(.28,-.03-1.6*(1-y),.31); ic[1].rotation_euler=(0,.16,0); ic[1].scale=(1+.8*(1-y),)*3
         kamera(ara((-.9,-14.6,-1.7),(.5,-13.4,-2.0),yum(p)),(0,-2.7,Z0+(.75 if tip!='adim' and tip!='liste' else 1.15)),(0,-2.9,Z0+.8),1.0)
 r=S.render; r.engine='CYCLES'; gen=int(AR[3]) if len(AR)>3 else 720; r.resolution_x,r.resolution_y=gen,gen*16//9; r.resolution_percentage=100; c=S.cycles; c.device='CPU'; c.samples=int(AR[4]) if len(AR)>4 else 16; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.transmission_bounces=7; c.transparent_max_bounces=6; c.caustics_refractive=False; c.caustics_reflective=False; c.use_adaptive_sampling=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.15; r.use_persistent_data=True; r.image_settings.color_mode='RGB'; r.image_settings.compression=30
 c.max_bounces=int(os.environ.get('SEK','8')); c.diffuse_bounces=2; c.glossy_bounces=3; c.transmission_bounces=8; c.adaptive_threshold=float(os.environ.get('ESIK','.03')); c.adaptive_min_samples=6; c.denoising_quality=os.environ.get('DN','BALANCED')
@@ -211,4 +211,11 @@ if __name__=='canli':
         y=(KF if AR[2]=='hepsi' else IS)/f'{"" if AR[2]=="hepsi" else "d"}{i:05d}.png'
         if AR[2]=='hepsi' and y.exists() and y.stat().st_size>50000: continue
         t0=time.time(); kur(i); t1=time.time(); r.filepath=str(y)+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(str(y)+'.tmp.png',y); print('KARE',i,'/',N,round(t1-t0,1),round(time.time()-t1,1),flush=True)
+    if AR[2]=='hepsi':   # hızlı hareketlerde ara kareyi tahmin etme, gerçekten çiz
+        ku=[np.asarray(Image.open(KF/f'{i:05d}.png').convert('L').resize((90,160),Image.BOX),np.float32) for i in range(N)]; ks={round(s['bas']*FPS) for s in ZM}
+        fark=[0 if i+1>=N or i+1 in ks else float(np.sort(np.abs(ku[i+1]-ku[i]).reshape(20,8,18,5).mean((1,3)).ravel())[-6:].mean()) for i in range(N)]; li=[i for i in range(N) if fark[i]>float(os.environ.get('YARI','36'))]; print('YARIM',len(li),[round(x,1) for x in fark],flush=True)
+        for i in li:
+            y=KF/f'{i:05d}_5.png'
+            if y.exists() or os.environ.get('SAY'): continue
+            t0=time.time(); kur(i+.5); r.filepath=str(y)+'.tmp.png'; bpy.ops.render.render(write_still=True); os.replace(str(y)+'.tmp.png',y); print('YARI',i,round(time.time()-t0,1),flush=True)
     print('BITTI',flush=True)
