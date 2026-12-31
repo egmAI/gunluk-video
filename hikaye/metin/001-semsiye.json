@@ -1,0 +1,13 @@
+{"id":"001-semsiye","nesne":"semsiye","baslik":["Şemsiye","olma!"],"kapak":["ŞEMSİYE","OLMA!"],
+"sahneler":[
+{"kim":"kopek","soz":"Beni sadece yağmur yağınca arıyor.","plan":[["kopek",0]],"yuz":{"by":7,"kulak":4},"ara":0.35},
+{"kim":"kopek","soz":"Dün gece yine yazdı.","plan":[["telefon",0]],"ara":0.5},
+{"kim":"karga","soz":"Çünkü sen onun sevdiği değil, şemsiyesisin evlat.","plan":[["karga",0]],"ara":0.45},
+{"kim":"kopek","soz":"Ama yanımda çok mutlu oluyor.","plan":[["iki",0]],"yuz":{"bx":9,"by":-8,"kas":0.6},"ara":0.35},
+{"kim":"karga","soz":"Yağmurda kalan şemsiyesini sever. Sen bir de güneş açınca bak.","plan":[["karga",0],["iki",0.52]],"yuz":{"kas":1},"ara":0.5},
+{"kim":"kopek","soz":"Güneş açınca, hiç yazmıyor.","plan":[["kopek",0]],"yuz":{"by":10,"kulak":7,"yas":1},"ara":0.5},
+{"kim":"karga","soz":"Çünkü şemsiye, kapının arkasında unutulur.","plan":[["semsiye",0]],"ara":0.45},
+{"kim":"kopek","soz":"Ama ben onu çok seviyorum.","plan":[["kopek",0]],"yuz":{"bx":8,"by":-8,"kas":1},"ara":0.45},
+{"kim":"karga","soz":"Sev. Ama kapıda nöbet tutma. Seni seven, hava açıkken de koluna girer.","plan":[["karga",0],["iki",0.42]],"yuz":{"kas":0.5},"ara":0.9},
+{"kim":"karga","soz":"Herkes öter, sen kimi dinlediğine bak.","plan":[["son",0]],"ara":1.6}
+]}

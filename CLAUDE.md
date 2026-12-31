@@ -12,6 +12,15 @@ Depo herkese açık: şifre, anahtar, e-posta yazma. Gerekirse ortam değişkeni
 - "bu taslağı onaylıyorum": yalnızca o videonun Metricool kaydını taslaktan çıkar, sonra `sistem.py durum <id> planlandi`.
 - `mod` değerini yalnızca sahibi açıkça isterse "otomatik" yap.
 
+## YENİ YÖN (31 Aralık 2026, sahibinin kararı): dert ve ilişki hikâyeleri
+Yeni videolar `hikaye/` ile yapılır; aşağıdaki Tecrübe Amca bölümleri eski düzeni anlatır, yalnızca Metricool ve onay adımları geçerlidir.
+- İki karakter: bilge Karga (fötr şapka, kırmızı atkı) ve dertli Yavru Köpek (hardal bere). 2 boyutlu, gece, yağmurlu sokak masası. Görünüşleri ve sesleri değişmez.
+- Metin: `hikaye/metin/<id>.json`, örnek `001-semsiye.json`. 9-11 satır, 35-60 saniye. İlk cümle derdin kendisi. Her videoda tek bir somut benzetme. Köpek kısa ve kırık konuşur, Karga sakin cevap verir. En az iki ara görüntü (telefon, nesne) olsun; yeni nesne gerekiyorsa `ciz.js` ve `kapak.js` içine ekle.
+- Son satır her zaman: "Herkes öter, sen kimi dinlediğine bak." Ekranda ötüşen kuşlar susar.
+- Metinler özgün olur; başka hesapların sözü, karakteri, şarkısı kullanılmaz. Küçük düşüren, kin ya da kontrol öğütleyen söz yok. Müzik `birlestir.py` içinde bestelenir (FluidR3, MIT lisanslı).
+- Kapak: iki kısa satır emir cümlesi (`kapak`), altında Köpek ve benzetmenin nesnesi.
+- Üretim: `bash hikaye/yap.sh <id>`, yaklaşık 10 dakika. Ses satırlarında benzerlik .90 altındaysa ya da kelime yanlış duyuluyorsa cümleyi değiştir.
+
 ## Kalıcı kalite kuralı (sahibinin isteği)
 Bütün videoları Tecrübe Amca anlatır; yüzü, sesi, mekânı değişmez. Mekân ve nesneler Amca kadar ayrıntılı, yazılar ve diğer öğeler sade, şık, düzenli olur. Düz çizim, emoji, mor-mavi geçiş yok.
 Her video aynı açılır (parmak kalkar, çay kaşığı tınlar) ve aynı biter: `imza` sahnesi, "Bize bunu söylemediler evlat!" Videoda kullanıcı adı yazma; iki hesabın adı farklı.
