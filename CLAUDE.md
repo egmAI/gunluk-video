@@ -14,13 +14,13 @@ Depo herkese açık: şifre, anahtar, e-posta yazma. Gerekirse ortam değişkeni
 
 ## YENİ YÖN (31 Aralık 2026, sahibinin kararı): dert ve ilişki hikâyeleri
 Yeni videolar `hikaye/` ile yapılır; aşağıdaki Tecrübe Amca bölümleri eski düzeni anlatır, yalnızca Metricool ve onay adımları geçerlidir.
-- İki karakter: bilge Karga (fötr şapka, kırmızı atkı) ve dertli Yavru Köpek (hardal bere). 2 boyutlu, gece, yağmurlu sokak masası. Görünüşleri değişmez. Sesler seçildi (31 Aralık 2026): `hikaye/ses/kopek.wav` (köpek 5) ve `karga.wav` (karga 1), ZONOS3-Mini ile üretilmiş özgün seslerimiz; değiştirme.
+- İki karakter: bilge Karga (fötr şapka, kırmızı atkı) ve dertli Yavru Köpek (hardal bere). 2 boyutlu, gece, yağmurlu sokak masası. Görünüşleri değişmez. Sesler: temel ses kayıtları yalnızca proje dosyalarında (`sesler/temel-sesler`, kaynağı izinli) durur, bu depoya KONMAZ; `soyle.py` onları hafifçe değiştirerek okur. Sahibi son hâli onaylayana kadar yeni hikâye seslendirme.
 - Metin: `hikaye/metin/<id>.json`, örnek `001-semsiye.json`. 9-11 satır, 35-60 saniye. İlk cümle derdin kendisi. Her videoda tek bir somut benzetme. Köpek kısa ve kırık konuşur, Karga sakin cevap verir. En az iki ara görüntü (telefon, nesne) olsun; yeni nesne gerekiyorsa `ciz.js` ve `kapak.js` içine ekle.
 - Son satır her zaman: "Herkes öter, sen kimi dinlediğine bak." Ekranda ötüşen kuşlar susar.
 - Metinler özgün olur; başka hesapların sözü, karakteri, şarkısı kullanılmaz. Küçük düşüren, kin ya da kontrol öğütleyen söz yok. Müzik `birlestir.py` içinde bestelenir (FluidR3, MIT lisanslı).
 - Kapak: iki kısa satır emir cümlesi (`kapak`), altında Köpek ve benzetmenin nesnesi.
 - Kapanış ayrı ekran değildir: son konuşma bitince kamera aynı masada yavaşça Karga'ya yaklaşır, şehir aylı geceye döner. Son satırdan önceki satırda `ara` 2.7 kalsın.
-- Tempo ölçülüdür (köpek ~5,7, karga ~4,9 hece/sn; duraklamalar noktalamadan). Çok hızlı okunan söze `konusma` (8.5 yavaş, 12 hızlı), vurgu için `oku` alanı eklenir.
+- Okuma gerçek insan konuşması gibi duygulu olur: her satıra `duygu` yaz (köpek: kirgin, savunma, aci, sevgi; karga: gercek, ogut, kapanis). Vurgu ya da es için `oku` alanı eklenir.
 - Üretim: `bash hikaye/yap.sh <id>`, yaklaşık 10 dakika. Ses satırlarında benzerlik .90 altındaysa ya da kelime yanlış duyuluyorsa cümleyi değiştir.
 
 ## Kalıcı kalite kuralı (sahibinin isteği)
