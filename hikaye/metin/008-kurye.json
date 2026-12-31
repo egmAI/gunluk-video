@@ -13,7 +13,7 @@
   {
    "kim": "kopek",
    "duygu": "kirgin",
-   "soz": "Sırrımı bir tek ona söyledim. Herkes biliyor.",
+   "soz": "Bir tek ona söyledim sırrımı. Herkes biliyor.",
    "plan": [
     [
      "kopek",
@@ -29,7 +29,7 @@
   {
    "kim": "karga",
    "duygu": "gercek",
-   "soz": "Kimdi o?",
+   "soz": "Kimdir bu kişi?",
    "plan": [
     [
      "karga",

@@ -11,7 +11,7 @@ hece=lambda x:sum(c in 'aeıioöuü' for c in x.replace('I','ı').lower())
 from faster_whisper import WhisperModel
 W=WhisperModel('small',device='cpu',compute_type='int8'); t=.35; satir=[]; sr=48000; par=[np.zeros(int(t*sr),'float32')]
 def kes(a):
-    e=np.sqrt(np.convolve(a*a,np.ones(960)/960,'same')); k=np.where(e>.05*np.percentile(e,95))[0]; return a[max(0,k[0]-int(.03*sr)):k[-1]+int(.12*sr)]
+    e=np.sqrt(np.convolve(a*a,np.ones(960)/960,'same')); k=np.where(e>.05*np.percentile(e,95))[0]; return a[max(0,k[0]-int(.07*sr)):k[-1]+int(.12*sr)]
 def sec(s):
     # okumalardan en anlaşılır, temposu ve perdesi karaktere en uygun, en canlı olanı seç
     iyi=None; hd=''.join(sade(w) for w in s['soz'].split())
@@ -19,7 +19,9 @@ def sec(s):
         a=kes(sf.read(f,dtype='float32')[0]); q=resample_poly(a,1,3).astype('float32'); w=[x for g in W.transcribe(q,language='tr',word_timestamps=True,beam_size=1)[0] for x in g.words]
         if not w: continue
         bz=difflib.SequenceMatcher(None,hd,''.join(sade(x.word) for x in w)).ratio(); e=librosa.feature.rms(y=a,frame_length=1920,hop_length=480)[0]; kon=(e>.06*np.percentile(e,95)).sum()*.01; tm=hece(s['soz'])/kon
-        p=librosa.pyin(q,fmin=55,fmax=520,sr=16000,hop_length=320)[0]; p=p[~np.isnan(p)]; od=np.median(p); cn=12*np.log2(np.percentile(p,90)/np.percentile(p,10))
+        p=librosa.pyin(q,fmin=55,fmax=520,sr=16000,hop_length=320)[0]; p=p[~np.isnan(p)]
+        if len(p)<5: continue
+        od=np.median(p); cn=12*np.log2(np.percentile(p,90)/np.percentile(p,10))
         pu=14*max(0,.97-bz)+1.6*abs(np.log2(tm/TEMPO[s['kim']]))+3*max(0,abs(np.log2(od/ORTA[s['kim']]))-.08)-.12*min(cn,13)
         if iyi is None or pu<iyi[0]: iyi=(pu,a,tm,od,cn,f.name[-5])
     pu,a,tm,od,cn,no=iyi; h=float(np.clip(TEMPO[s['kim']]/tm,.95,1.06))*s.get('hiz',1); print('okuma',no,'tempo %.1f perde %.0f canlılık %.1f hız x%.2f'%(tm,od,cn,h),flush=True); return a,h
@@ -35,7 +37,7 @@ def es_ver(a,kel,kim):
         while y<len(a)-1 and e[y]<esik: y+=48
         if .22<(y-x)/sr<.85: continue   # doğal duraklamaya dokunma
         if y-x<960: x,y=c,c
-        x=min(x+int(.05*sr),c) if x<c else c; y=max(y-int(.03*sr),c) if y>c else c
+        x=min(x+int(.05*sr),c) if x<c else c; y=max(y-int(.07*sr),c) if y>c else c
         p=a[son:x].copy(); f=min(480,len(p)); p[-f:]*=np.linspace(1,0,f); par+=[p,np.zeros(int(ES[kim][k[-1]!=',']*sr)-int(.08*sr),'float32')]; son=min(y,len(a)-1)
     q=a[son:].copy(); q[:240]*=np.linspace(0,1,240); return np.concatenate(par+[q]).astype('float32')
 for s in J['sahneler']:
