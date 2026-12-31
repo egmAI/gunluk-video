@@ -73,5 +73,29 @@
     "kaynaklar": [
       "özgün metin"
     ]
+  },
+  {
+    "id": "003-sofra",
+    "konu": "Annesinden kalan son yemeği yiyememek (buzluktaki sarma kabı)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-02T10:00",
+    "durum": "planlandi",
+    "sha256": "b6e3f3831b5aecc8c735c540e3ce0ef1c66c3f2df4b82e00d831b81800552650",
+    "metricool": "-6724558550343267017,2938430107910819179",
+    "kaynaklar": [
+      "özgün metin"
+    ]
+  },
+  {
+    "id": "004-vitrin",
+    "konu": "Hikâyelerini izleyip hiç yazmayan kişi (vitrin benzetmesi)",
+    "uretim": "2027-01-01",
+    "yayin": "2027-01-03T10:00",
+    "durum": "planlandi",
+    "sha256": "f7b993ad3a00ca217c1925eaf6cc7c9ff0b296dc7adefdaa2057911ed92b682a",
+    "metricool": "6837616383624758322,-8116370467041032479",
+    "kaynaklar": [
+      "özgün metin"
+    ]
   }
 ]
