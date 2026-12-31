@@ -1,0 +1,176 @@
+{
+ "id": "008-kurye",
+ "nesne": "paket",
+ "baslik": [
+  "Kuryeye",
+  "anlatma!"
+ ],
+ "kapak": [
+  "KURYEYE",
+  "ANLATMA!"
+ ],
+ "sahneler": [
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Sırrımı bir tek ona söyledim. Herkes biliyor.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Kimdi o?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.5
+  },
+  {
+   "kim": "kopek",
+   "duygu": "aci",
+   "soz": "En yakın arkadaşım.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.8,
+   "yuz": {
+    "by": 10,
+    "kulak": 7,
+    "yas": 1
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Sana başkalarını anlatır mıydı?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "Her gün. Çok gülerdik.",
+   "plan": [
+    [
+     "iki",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "bx": 9,
+    "by": -7,
+    "kas": 0.8
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Kapına her gün paket getiren biri düşün.",
+   "plan": [
+    [
+     "kurye",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Eli hiç boş gelmez.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Gelirken getiren, giderken de götürür.",
+   "plan": [
+    [
+     "kurye2",
+     0
+    ]
+   ],
+   "ara": 1.0
+  },
+  {
+   "kim": "kopek",
+   "duygu": "aci",
+   "soz": "Kendi paketimi, elimle vermişim.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.8,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Kapını kapatma. Ama her paketi kuryeye verme.",
+   "plan": [
+    [
+     "karga",
+     0
+    ],
+    [
+     "iki",
+     0.55
+    ]
+   ],
+   "ara": 2.7,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Herkes öter, sen kimi dinlediğine bak.",
+   "plan": [
+    [
+     "son",
+     0
+    ]
+   ],
+   "ara": 2.0
+  }
+ ]
+}

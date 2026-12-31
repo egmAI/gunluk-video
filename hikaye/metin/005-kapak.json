@@ -1,0 +1,178 @@
+{
+ "id": "005-kapak",
+ "nesne": "kek",
+ "baslik": [
+  "Kapağı",
+  "açma!"
+ ],
+ "kapak": [
+  "KAPAĞI",
+  "AÇMA!"
+ ],
+ "sahneler": [
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "Telefonuna baktım. Yine bir şey çıkmadı.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "bx": 9,
+    "by": -7,
+    "kas": 0.8
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Bu hafta kaçıncı bakışın?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Dört. Belki de beş.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Sen hiç kek yaptın mı?",
+   "plan": [
+    [
+     "iki",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Yaptım. Ortası çöktü.",
+   "plan": [
+    [
+     "firin",
+     0
+    ]
+   ],
+   "ara": 1.0
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Kapağı açıp açıp baktın, değil mi?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "Kabarıyor mu diye merak ettim.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Kek kötü değildi. Sen baktıkça, içeri soğuk girdi.",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.8
+  },
+  {
+   "kim": "kopek",
+   "duygu": "aci",
+   "soz": "Ya gerçekten bir şey varsa?",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "O zaman telefona değil, ona sor. Güven, kapak kapalıyken kabarır.",
+   "plan": [
+    [
+     "karga",
+     0
+    ],
+    [
+     "kek",
+     0.4
+    ],
+    [
+     "iki",
+     0.8
+    ]
+   ],
+   "ara": 2.7,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Herkes öter, sen kimi dinlediğine bak.",
+   "plan": [
+    [
+     "son",
+     0
+    ]
+   ],
+   "ara": 2.0
+  }
+ ]
+}

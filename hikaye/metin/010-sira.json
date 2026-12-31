@@ -1,0 +1,171 @@
+{
+ "id": "010-sira",
+ "nesne": "numara",
+ "baslik": [
+  "Sıranı",
+  "yırtma!"
+ ],
+ "kapak": [
+  "SIRANI",
+  "YIRTMA!"
+ ],
+ "sahneler": [
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Herkes evlendi, işe girdi. Bir ben kaldım.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Bankada sıra aldın mı hiç?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "Aldım. Benden sonra gelen, önce çağrıldı.",
+   "plan": [
+    [
+     "sira",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Numarasına baktın mı?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.5
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Baktım. Harfi başkaydı.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Demek ki, aynı sırada bile değilsiniz.",
+   "plan": [
+    [
+     "iki",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "kopek",
+   "duygu": "aci",
+   "soz": "Az kalsın, numaramı yırtıyordum.",
+   "plan": [
+    [
+     "numara",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Yırtsan, sıran gelince kim kalkacak?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.8
+  },
+  {
+   "kim": "kopek",
+   "duygu": "sevgi",
+   "soz": "Gelir mi ki?",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Onunki çağrıldı diye, seninki geçmedi. Otur, çayını iç.",
+   "plan": [
+    [
+     "karga",
+     0
+    ],
+    [
+     "sira2",
+     0.3
+    ],
+    [
+     "iki",
+     0.72
+    ]
+   ],
+   "ara": 2.7,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Herkes öter, sen kimi dinlediğine bak.",
+   "plan": [
+    [
+     "son",
+     0
+    ]
+   ],
+   "ara": 2.0
+  }
+ ]
+}

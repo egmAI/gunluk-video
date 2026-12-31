@@ -1,0 +1,176 @@
+{
+ "id": "009-pazar",
+ "nesne": "domates",
+ "baslik": [
+  "Akşam pazarı",
+  "olma!"
+ ],
+ "kapak": [
+  "AKŞAM PAZARI",
+  "OLMA!"
+ ],
+ "sahneler": [
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Aramadı. Olsun, dedim.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Geç geldi. Ona da olsun, dedim.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Kaç kere olsun dedin?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "aci",
+   "soz": "Saymadım. Yalnız kalmayayım da.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.8,
+   "yuz": {
+    "by": 10,
+    "kulak": 7,
+    "yas": 1
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Akşam olunca pazarcı ne yapar?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Fiyatı düşürür.",
+   "plan": [
+    [
+     "pazar",
+     0
+    ]
+   ],
+   "ara": 1.8
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Domates aynı domates. Sabah neyse, akşam da o.",
+   "plan": [
+    [
+     "iki",
+     0
+    ]
+   ],
+   "ara": 0.8
+  },
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "Niye ucuzluyor o zaman?",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Çünkü pazarcı korkuyor. Elimde kalır diye.",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Sen ucuzlamadın. Akşam oldu diye korktun.",
+   "plan": [
+    [
+     "karga",
+     0
+    ],
+    [
+     "etiket",
+     0.35
+    ],
+    [
+     "iki",
+     0.85
+    ]
+   ],
+   "ara": 2.7,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Herkes öter, sen kimi dinlediğine bak.",
+   "plan": [
+    [
+     "son",
+     0
+    ]
+   ],
+   "ara": 2.0
+  }
+ ]
+}

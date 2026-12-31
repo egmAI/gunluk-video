@@ -44,7 +44,7 @@ plan=[(ad,b,plan[i+1][1] if i+1<len(plan) else T) for i,(ad,b) in enumerate(plan
 x=rng.normal(size=(n,2)); yg=np.stack([suz(x[:,c],700,7500)*.7+suz(x[:,c],150,500)*.8 for c in (0,1)],1); yg/=np.sqrt(np.mean(yg**2))
 s9=S[-2]; az=np.interp(t,[s9['bas'],s9['son']-1,son+.6],[1,.25,0]); 
 for ad,a,b in plan:
-    if ad in ('semsiye','asansor','yukari','kap','sofra'): az*=1-.88*np.clip(np.minimum((t-a)/.12,(b-t)/.12),0,1)
+    if ad in ('semsiye','asansor','yukari','kap','sofra','firin','kek','soba','radyo','radyo2','kurye','kurye2','sira','sira2','numara','priz','sigorta','priz2'): az*=1-.88*np.clip(np.minimum((t-a)/.12,(b-t)/.12),0,1)
 fx=np.zeros((n+SR*3,2)); koy=lambda a,y,g,pan=0.: fx.__setitem__(slice(int(a*SR),int(a*SR)+len(y)),fx[int(a*SR):int(a*SR)+len(y)]+np.stack([y*g*(1-pan),y*g*(1+pan)],1))
 for _ in range(int(son*9)):
     a=rng.uniform(0,son-.5)
@@ -70,6 +70,11 @@ for ad,a,b in plan:
             q=np.arange(int(.18*SR))/SR; koy(a+o+u,np.sin(2*np.pi*85*q)*np.exp(-q*28),.05)
         for o in ([] if ad=='asansor' else [2.15,2.7,3.25]):
             if a+o<b: q=np.arange(int(.9*SR))/SR; koy(a+o,(np.sin(2*np.pi*988*q)+.35*np.sin(2*np.pi*1976*q))*np.exp(-q*7),.022)
+    # kısa sesler: (an, frekans, sönme, güç)
+    for o,f,sn,gc in {'kek':[(2.3,1568,5,.02)],'kurye':[(.1,988,5,.018),(.32,784,5,.018)],'pazar':[(.7,240,30,.05),(1.4,200,30,.05)],'etiket':[(.7,1318,7,.02)],'sira':[(1.1,880,5,.022),(1.35,1175,5,.022)],'sira2':[(.7,880,5,.022),(.95,1175,5,.022)],'priz':[(.45+.6*j,190,40,.05) for j in range(4)],'sigorta':[(.58,95,14,.09),(.58,1900,60,.03)],'priz2':[(.6,190,40,.05),(1.1,1318,6,.018)]}.get(ad,[]):
+        if a+o<b: q=np.arange(int(1.1*SR))/SR; koy(a+o,(np.sin(2*np.pi*f*q)+.35*np.sin(4*np.pi*f*q))*np.exp(-q*sn),gc)
+    if ad in ('radyo','radyo2'):   # cızırtı; ikincisinde yayın netleşir
+        q=np.arange(int((b-a)*SR))/SR; y=suz(rng.normal(size=len(q)),900,5200); y=y/np.abs(y).max()*np.minimum(1,np.minimum(q,(b-a)-q)/.12)*(.7+.3*np.sin(2*np.pi*3*q)); koy(a,y*(np.exp(-q*4) if ad=='radyo2' else 1),.03)
     if ad=='kap':   # buzluk uğultusu
         q=np.arange(int((b-a)*SR))/SR; koy(a,(np.sin(2*np.pi*50*q)+.5*np.sin(2*np.pi*100*q)+.25*np.sin(2*np.pi*150*q))*np.minimum(1,np.minimum(q,(b-a)-q)/.15),.007)
     if ad=='sofra':   # tabağın masaya konması

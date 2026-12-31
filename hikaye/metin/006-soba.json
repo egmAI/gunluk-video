@@ -1,0 +1,183 @@
+{
+ "id": "006-soba",
+ "nesne": "soba",
+ "baslik": [
+  "Camı",
+  "aç!"
+ ],
+ "kapak": [
+  "CAMI",
+  "AÇ!"
+ ],
+ "sahneler": [
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Onun yanı sıcacık. Ama hep başım ağrıyor.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Ne zamandan beri?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Onu tanıdığımdan beri. Hep yorgunum.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Sobadan sızan gazın rengi yoktur, kokusu yoktur.",
+   "plan": [
+    [
+     "soba",
+     0
+    ]
+   ],
+   "ara": 0.8
+  },
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "İnsan hiç mi anlamaz?",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Anlamaz. Uykum geldi sanır.",
+   "plan": [
+    [
+     "iki",
+     0
+    ]
+   ],
+   "ara": 0.8
+  },
+  {
+   "kim": "kopek",
+   "duygu": "aci",
+   "soz": "Ama dışarısı çok soğuk.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 10,
+    "kulak": 7,
+    "yas": 1
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Isıtıyor diye, zehirlemiyor sanma.",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.9,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "kopek",
+   "duygu": "sevgi",
+   "soz": "Peki, ne yapayım?",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.6,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Önce camı aç. Bir nefes al. Sonra düşün.",
+   "plan": [
+    [
+     "karga",
+     0
+    ],
+    [
+     "cam",
+     0.22
+    ],
+    [
+     "iki",
+     0.75
+    ]
+   ],
+   "ara": 2.7,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Herkes öter, sen kimi dinlediğine bak.",
+   "plan": [
+    [
+     "son",
+     0
+    ]
+   ],
+   "ara": 2.0
+  }
+ ]
+}

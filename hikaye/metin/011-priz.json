@@ -1,0 +1,176 @@
+{
+ "id": "011-priz",
+ "nesne": "priz",
+ "baslik": [
+  "Prizi",
+  "boşalt!"
+ ],
+ "kapak": [
+  "PRİZİ",
+  "BOŞALT!"
+ ],
+ "sahneler": [
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Bir kere bağırdım. Çok sinirli oldun, dediler.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Öncesinde ne oldu?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Evin işi, arkadaşın derdi, patronun mesajı.",
+   "plan": [
+    [
+     "priz",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Hepsi aynı prizde mi?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "Başka priz yok ki. Bir ben varım.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Sonra da sigorta attı.",
+   "plan": [
+    [
+     "sigorta",
+     0
+    ]
+   ],
+   "ara": 1.2
+  },
+  {
+   "kim": "kopek",
+   "duygu": "aci",
+   "soz": "Attı. Galiba ben bozuldum.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.8,
+   "yuz": {
+    "by": 10,
+    "kulak": 7,
+    "yas": 1
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Sigorta bozulunca atmaz. Evi yakmamak için atar.",
+   "plan": [
+    [
+     "iki",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "kopek",
+   "duygu": "sevgi",
+   "soz": "Yani, kötü biri değil miyim?",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Değilsin. Sana çok fiş taktılar. Birini bugün çek.",
+   "plan": [
+    [
+     "karga",
+     0
+    ],
+    [
+     "priz2",
+     0.38
+    ],
+    [
+     "iki",
+     0.85
+    ]
+   ],
+   "ara": 2.7,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Herkes öter, sen kimi dinlediğine bak.",
+   "plan": [
+    [
+     "son",
+     0
+    ]
+   ],
+   "ara": 2.0
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "id": "007-radyo",
+ "nesne": "radyo",
+ "baslik": [
+  "Cızırtıyı",
+  "dinle!"
+ ],
+ "kapak": [
+  "CIZIRTIYI",
+  "DİNLE!"
+ ],
+ "telefon": {
+  "saat": "21:40",
+  "alt": "Pazar",
+  "ad": "Babam",
+  "satir": [
+   "Vardın mı?",
+   "Yemek ye"
+  ]
+ },
+ "sahneler": [
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Babam bana hiç, seni seviyorum demedi.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Arar mı seni?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.6
+  },
+  {
+   "kim": "kopek",
+   "duygu": "savunma",
+   "soz": "Arar. Vardın mı der, kapatır.",
+   "plan": [
+    [
+     "telefon",
+     0
+    ]
+   ],
+   "ara": 0.8
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Başka ne sorar?",
+   "plan": [
+    [
+     "karga",
+     0
+    ]
+   ],
+   "ara": 0.5
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Paran var mı, der. Üşüyor musun, der.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.8,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "gercek",
+   "soz": "Eski radyoyu bilirsin. Önce hep cızırdar.",
+   "plan": [
+    [
+     "radyo",
+     0
+    ]
+   ],
+   "ara": 0.8
+  },
+  {
+   "kim": "kopek",
+   "duygu": "kirgin",
+   "soz": "Bizimki hep cızırdıyor.",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "by": 8,
+    "kulak": 5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "ogut",
+   "soz": "Yayın var. Sadece, başka kanaldan.",
+   "plan": [
+    [
+     "iki",
+     0
+    ]
+   ],
+   "ara": 0.9
+  },
+  {
+   "kim": "kopek",
+   "duygu": "sevgi",
+   "soz": "Yani, seviyor mu?",
+   "plan": [
+    [
+     "kopek",
+     0
+    ]
+   ],
+   "ara": 0.7,
+   "yuz": {
+    "bx": 8,
+    "by": -8,
+    "kas": 0.6
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Vardın mı, diyor ya. İşte o, seni seviyorum demek.",
+   "plan": [
+    [
+     "karga",
+     0
+    ],
+    [
+     "radyo2",
+     0.4
+    ],
+    [
+     "iki",
+     0.8
+    ]
+   ],
+   "ara": 2.7,
+   "yuz": {
+    "kas": 0.5
+   }
+  },
+  {
+   "kim": "karga",
+   "duygu": "kapanis",
+   "soz": "Herkes öter, sen kimi dinlediğine bak.",
+   "plan": [
+    [
+     "son",
+     0
+    ]
+   ],
+   "ara": 2.0
+  }
+ ]
+}
