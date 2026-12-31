@@ -162,6 +162,8 @@ for k_,sb_ in enumerate(SAH):
 ELK=bos('elk',(0,0,0)); 
 for c in KA.children: q=c.copy(); COL.objects.link(q); q.parent=ELK
 ELK.location=(cay.matrix_world.translation.x+.06,cay.matrix_world.translation.y-.10,cay.matrix_world.translation.z-.22+.80); ELK.scale=(.66,)*3; ELK.rotation_euler=(0,0,.10); bagla(ELK,GOV)
+if any(q.get('ocak') or q['sablon']=='ocak' for q in SAH): exec(compile((KOKD/'ocak.py').read_text(),'ocak.py','exec'))
+ELDE=J.get('elde','kutu')=='kutu'
 def kamera(yer,hd,odak=None,f=.6,lens=70): cm.lens=lens; co.location=yer; co.rotation_euler=(Vector(hd)-Vector(yer)).to_track_quat('-Z','Y').to_euler(); cm.dof.focus_distance=(Vector(odak or hd)-Vector(yer)).length; cm.dof.aperture_fstop=f
 ara=lambda a,b,q: tuple(x+(y-x)*q for x,y in zip(a,b))
 def kur(i):
@@ -169,8 +171,8 @@ def kur(i):
     for o in AMCALAR: o.hide_render=not am
     for g in PROP: goster(g,False)
     for k_,(g,_) in OZEL.items(): goster(g,k_==n)
-    goster(ELK,tip=='giris'); 
-    if tip=='giris':
+    goster(ELK,tip=='giris' and ELDE); 
+    if tip=='giris' and ELDE:
         for o in CAYLAR: o.hide_render=True
     if am:
         P=poz(i,t,sb.get('ifade')); v_=max([0]+[yum(t,x-.16,x+.04)*(1-yum(t,x+.10,x+.55)) for x,_ in VUR]); kol=(.05*gur(t,8)-.10*v_,.06*gur(t*1.2,2)+.24-.30*v_)
@@ -180,9 +182,14 @@ def kur(i):
         if tip=='imza': kd=yay(u-.15)*1.; w_=yum(u,L-.75,L-.62)*(1-yum(u,L-.32,L-.18)); P['kirp']=1.08*w_; kol=(.6*yum(u,0,.5),0); P['gul']=.6+.35*yum(u,L-1.2,L-.7)
         coz(P,t,kol,1.,kd)
         if tip=='giris': kamera(ara((.5,-13.4,-.55),(.35,-11.6,-.55),yum(p)),(0,-.3,-1.58),(0,-1.0,-.3))
+        if tip=='giris' and sb.get('ocak'): kamera(ara((.5,-14.6,-.75),(.3,-13.0,-.9),yum(p)),(0,-.3,-1.95),(0,-1.6,-1.),1.2)
+        elif tip=='giris': pass
         elif tip=='imza': kamera(ara((-.9,-11.6,-.5),(-.35,-10.6,-.5),yum(p)),(-.12,-.5,-1.28),(-.1,-1.1,-.3))
+        elif tip=='anlat' and sb.get('ocak'): kamera(ara((-2.2,-13.2,-.8),(-1.3,-12.4,-.9),yum(p)),(.05,-.3,-1.85),(0,-1.6,-1.),1.2)
         elif tip=='anlat': kamera(ara((-2.1,-10.3,-.35),(-1.5,-9.7,-.3),yum(p)),(.36,-.4,-.80),(0,-1.0,0))
         else: kamera(ara((1.5,-11.4,-.45),(.6,-12.8,-.5),yum(p)),(.05,-.4,-1.38),(0,-1.0,-.2))
+    if tip=='ocak': ocak_kur(sb['hal'],t,u,L,s)
+    elif sb.get('ocak'): ocak_kur(sb['ocak'],t,u,L,s,tuple(sb.get('ocak_yer',(.0,-3.0,Z0))),sb.get('ocak_ol',.74),False)
     if tip=='buyutec':
         goster(KA,True); goster(BUY,True); KA.scale=(1,)*3; KA.location=(0,-2.7,Z0+1.075); KA.rotation_euler=(0,0,.30*(1-yum(u,0,1.1))+.04); q=yum(u,.35,1.55); hx,hz=-.60,Z0+.445; BUY.location=ara((2.3,-4.0,Z0+1.3),(hx+.10+.12*yum(u,1.7,L),-3.40,hz+.01),q); BUY.rotation_euler=(0,.5*(1-q)+.03*gur(t,1),0)
         kamera(ara((.9,-9.6,-2.2),(-.50,-7.1,-3.15),yum(u,.15,1.7)),ara((0,-2.7,Z0+1.05),(-.32,-2.9,Z0+.36),yum(u,.15,1.6)),(0,-3.0,Z0+.6),1.0)
@@ -211,6 +218,7 @@ def kapak():   # ayrı kapak: üstte üç boyutlu başlık, altta Amca
     for o in (o for o in COL.objects if o.parent is None and o.name.startswith('tup') and o.matrix_world.to_translation().y==0):
         if min(v.co.y for v in o.data.vertices)>3.9: o.hide_render=True
     P=dict(P0,agiz=.62,dar=.1,gul=.75,kas=0,kasy=.95,kapak=-.08,bak=[.0,.10],bas=[-.05,.03,-.05]); coz(P0,0.); bagla(ELK,CAYK); coz(P,.9,(-.02,-.06),1.,.90)
+    if kp.get('ocak'): ocak_kur(kp['ocak'],kp.get('an',1.1),.2,3.,ZM[0],tuple(kp.get('ocak_yer',(.0,-3.0,Z0))),kp.get('ocak_ol',.80),False)
     fo=bpy.data.fonts.load(F)
     def yazi(t,en,boy,x,z,m,der,by=0.):
         cu=bpy.data.curves.new('yz','FONT'); cu.font=fo; cu.body=t; cu.align_x='CENTER'; cu.extrude=der; cu.bevel_depth=.007; cu.offset=-.011; cu.bevel_resolution=4; cu.materials.append(m); o=bpy.data.objects.new('yz',cu); COL.objects.link(o); bpy.context.view_layer.update(); k=min(en/o.dimensions.x,boy/o.dimensions.y); o.scale=(k,k,k); o.rotation_euler=(math.pi/2,0,0); o.location=(x,by,z); return o
@@ -222,6 +230,7 @@ def kapak():   # ayrı kapak: üstte üç boyutlu başlık, altta Amca
     for q,s_ in enumerate(kp['satir']): yazi(s_,3.7,.52,.02,z-.70-.64*q,MK,.05,1.3)
     alan((-1.5,-4.5,4.6),(0,1.3,1.6),95,(3,2),(1,.93,.82)).data.energy=30
     kamera((.15,-15.6,.45),(.02,-.3,.62),(0,-1.0,.0),3.)
+    if kp.get('ocak'): kamera((.15,-16.6,.55),(.02,-.3,.02),(0,-1.4,-.4),3.5,64)
 r=S.render; r.engine='CYCLES'; gen=int(AR[3]) if len(AR)>3 else 720; r.resolution_x,r.resolution_y=gen,gen*16//9; r.resolution_percentage=100; c=S.cycles; c.device='CPU'; c.samples=int(AR[4]) if len(AR)>4 else 16; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.transmission_bounces=7; c.transparent_max_bounces=6; c.caustics_refractive=False; c.caustics_reflective=False; c.use_adaptive_sampling=True; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.15; r.use_persistent_data=True; r.image_settings.color_mode='RGB'; r.image_settings.compression=30
 c.max_bounces=int(os.environ.get('SEK','8')); c.diffuse_bounces=2; c.glossy_bounces=3; c.transmission_bounces=8; c.adaptive_threshold=float(os.environ.get('ESIK','.03')); c.adaptive_min_samples=6; c.denoising_quality=os.environ.get('DN','BALANCED')
 if __name__=='canli':

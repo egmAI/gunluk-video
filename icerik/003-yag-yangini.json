@@ -1,0 +1,91 @@
+{
+ "id": "003-yag-yangini",
+ "konu": "Tavada alev alan yağa su dökülmez, kapağı örtülür",
+ "kancalar": [
+  "Tavada yağ alev alırsa, sakın su dökme!",
+  "Bu aleve su dökersen mutfak yanar.",
+  "Tava alev aldı, şimdi ne yapacaksın?"
+ ],
+ "kaynaklar": [
+  {
+   "bilgi": "Kızgın yağa dökülen su bir anda buhara dönüşüp yağı sıçratır, yangını yayar; kapağı kapat, ocağı kapat, kontrolden çıkarsa 112'yi ara",
+   "url": "https://www.karar.com/sehir-haberleri/ankara-itfaiyesinden-yeni-uyari-alev-alan-yaga-su-dokulmemeli-1941309"
+  },
+  {
+   "bilgi": "Yanan yağa asla su dökme, tavayı taşıma, ocağı kapat, kapağı ört, kapağı açmadan önce yağın soğumasını bekle",
+   "url": "https://www.fire.nsw.gov.au/gallery/files/pdf/translated_factsheets/turkish/pdf/33_kitchen_fire_safety.pdf"
+  }
+ ],
+ "aciklama": "Yanan yağa su dökülmez, tava taşınmaz. Ocağı kapat, kapağı ört, soğumasını bekle. Alev büyüyorsa uğraşma, çık ve 112'yi ara.",
+ "etiketler": [
+  "#mutfak",
+  "#yangıngüvenliği",
+  "#itfaiye",
+  "#evdegüvenlik",
+  "#tecrübeamca"
+ ],
+ "elde": "yok",
+ "sahneler": [
+  {
+   "sablon": "giris",
+   "soz": "Tavada yağ alev alırsa, sakın su dökme!",
+   "ocak": "alev",
+   "ifade": "ciddi"
+  },
+  {
+   "sablon": "ocak",
+   "hal": "su",
+   "soz": "Su, kızgın yağda bir anda buhar olur, alevi dört bir yana sıçratır."
+  },
+  {
+   "sablon": "anlat",
+   "soz": "Tavayı kapıp taşımak da yok evladım.",
+   "ifade": "ciddi"
+  },
+  {
+   "sablon": "ocak",
+   "hal": "dugme",
+   "soz": "Önce, elin yetişiyorsa ocağı kapat."
+  },
+  {
+   "sablon": "ocak",
+   "hal": "kapak",
+   "soz": "Sonra kapağı yavaşça üstüne ört. Havasız kalan alev söner."
+  },
+  {
+   "sablon": "anlat",
+   "soz": "Soğumadan kapağı açma, yeniden parlar.",
+   "ifade": "ciddi",
+   "ocak": "kapali"
+  },
+  {
+   "sablon": "rakam",
+   "buyuk": "112",
+   "alt": "Yangın büyürse",
+   "soz": "Alev büyüyorsa uğraşma. Dışarı çık, yüz on ikiyi ara."
+  },
+  {
+   "sablon": "kapanis",
+   "soz": "Bak bakalım, sizin ocağın yanında kapak hazır duruyor mu? Yaz bana.",
+   "ifade": "guler"
+  },
+  {
+   "sablon": "imza",
+   "soz": "Bize bunu söylemediler evlat!",
+   "ifade": "guler",
+   "ara": 0.9
+  }
+ ],
+ "yaz": {
+  "yüz on ikiyi": "112'yi"
+ },
+ "kapak": {
+  "buyuk": "SU DÖKME!",
+  "satir": [
+   "tavada yağ",
+   "alev alırsa"
+  ],
+  "kutu": false,
+  "ocak": "alev"
+ }
+}

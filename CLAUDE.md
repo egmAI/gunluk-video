@@ -22,8 +22,8 @@ Herhangi bir adım başarısızsa: o gün paylaşma, `python3 sistem.py hata "ne
 2. Konu: sahibinin onayladığı havuzdan, işlenmiş konularla anlamca çakışmayan biri.
 3. Bilgiyi resmî ya da uzman kaynaktan doğrula, `kaynaklar` alanına yaz. Emin değilsen konuyu bırak. Sağlık, hukuk ve para konularında kesin hüküm verme.
 4. `icerik/<id>.json` yaz; örnek `002-barkod-869.json`. 7-9 sahne, 20-35 saniye, toplam 60-75 kelime. 3 kanca yaz, en iyisini seç: ilk 2 saniyede somut ve şaşırtıcı. Arkadaşına anlatır gibi. "Biliyor muydunuz", "şok olacaksınız" yok. Sayıları `soz` içinde yazıyla yaz, ekranda rakam için `yaz` eşlemesi kullan. Sondan bir önceki sahne somut bir yorum sorusu, son sahne `imza`. Amca üst üste iki sahne konuşmasın; art arda iki videonun sahne sırası aynı olmasın.
-   Şablonlar: `giris` (Amca, elinde kutu), `anlat` ve `kapanis` (Amca; `ifade`: ciddi, guler), `imza`, `buyutec`, `karsilastirma` (sol, sag: ad, damga), `etiket` (vurgu), `rakam` (buyuk, alt), `adim` ve `liste` (maddeler), `efsane` (iddia, damga). Bugün modellenmiş nesneler kutu ve raf etiketi; başka nesne gerekiyorsa `amca/canli.py` içine bir kez ekle, sonra yeniden kullan.
-   Kapak videodan kesilmez, ayrı çizilir: `kapak` alanı `buyuk` (tek sayı ya da kelime) ve en çok 2 kısa `satir`; başlık üstte, Amca altta.
+   Şablonlar: `giris` (Amca, elinde kutu), `anlat` ve `kapanis` (Amca; `ifade`: ciddi, guler), `imza`, `buyutec`, `karsilastirma` (sol, sag: ad, damga), `etiket` (vurgu), `rakam` (buyuk, alt), `adim` ve `liste` (maddeler), `efsane` (iddia, damga). `ocak` (hal: su, dugme, kapak, kapali; Amca sahnelerine `ocak` alanıyla da eklenir). `elde: "yok"` Amca'nın eline çay verir. Modellenmiş nesneler: kutu, raf etiketi, ocak, tava, kapak, alev, su bardağı; başka nesne gerekiyorsa `amca/canli.py` içine bir kez ekle, sonra yeniden kullan.
+   Kapak videodan kesilmez, ayrı çizilir: `kapak` alanı `buyuk` (tek sayı ya da kelime) ve en çok 2 kısa `satir`; başlık üstte, Amca altta, konunun nesnesi yanında. Her konunun kapağı kendine özel (sahibinin isteği).
 5. `bash kurulum.sh`, sonra `bash yap.sh <id>`. Çizim yaklaşık 2 saat sürer; arka planda çalıştır, bitene kadar turu kapatma. Yarıda kalırsa aynı komut kaldığı yerden sürer.
 6. `is/<id>/ozet.jpg` görseline bir kez bak. En çok 1 düzeltme turu.
 7. Videoyu `main` dalına gönder. Bağlantı: `https://raw.githubusercontent.com/egmAI/gunluk-video/<commit>/cikti/<id>.mp4`; açıldığını kontrol et.
@@ -31,7 +31,7 @@ Herhangi bir adım başarısızsa: o gün paylaşma, `python3 sistem.py hata "ne
 9. `createScheduledPost`: ayarlardaki ağlar, iki ağa aynı anda, ayarlardaki saat. Geçmiş saate planlama. `mod` "taslak" ise `draft: true`. Instagram `type: REEL`, `isAiGenerated`; TikTok `isAigc` = `yapay_zeka_etiketi`. Açıklama kısa, 3-5 etiket.
 10. `python3 sistem.py kaydet ...`, `main` dalına gönder, sahibine video bağlantısı ve taslağı bildir. Yayın yalnızca sahibi o videoyu onaylayınca.
 
-Yayın, onaylı 3 video hazır olunca başlar. Ocak 2027 sonuna kadar en çok 10 video. Hikâye tanıtımını sahibi telefondan elle paylaşır.
+Yayın başladı (ilk video 31 Aralık 2026). Her video ayrı onay ister. Ocak 2027 sonuna kadar en çok 10 video. Hikâye tanıtımını sahibi telefondan elle paylaşır.
 Yalnızca kodla üretilen görüntü ve müzik, `sablon/font` yazı tipleri ve `amca/ses/amca.wav` sesi kullanılır. Eski `kurgu.py` ve `uret.py` kullanılmaz.
 
 ## Az token kuralı

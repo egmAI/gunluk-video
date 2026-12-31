@@ -43,6 +43,12 @@ def ekle(b,t,x,g=1.): i=int(max(0,t)*SR); m=min(len(x),len(b)-i); b[i:i+m]+=x[:m
 def cin(): t=tt(1.4); return sum(a*np.sin(2*np.pi*q*t)*np.exp(-t*d) for q,a,d in((2380,.5,5),(3970,.35,7),(6120,.22,11),(8230,.1,16)))*np.minimum(1,t*1500)
 def esinti(d=.34): t=tt(d); x=rng.normal(size=len(t)); lo=sosfilt(butter(2,[500,2600],'band',fs=SR,output='sos'),x); return lo*np.sin(np.pi*t/d)**2.4*.5
 def tok(): t=tt(.22); return (np.sin(2*np.pi*(95*t+22*(1-np.exp(-t*50))/50*50/8))*np.exp(-t*26)+sosfilt(butter(2,[900,4200],'band',fs=SR,output='sos'),rng.normal(size=len(t)))*np.exp(-t*85)*.5)
+def ates(d):   # alev uğultusu ve çıtırtı
+    t=tt(d); y=sosfilt(butter(2,[90,700],'band',fs=SR,output='sos'),rng.normal(size=len(t)))*(.8+.3*np.sin(t*7)*np.sin(t*3.1))
+    for _ in range(int(d*13)): i=rng.integers(0,max(1,len(t)-900)); y[i:i+900]+=rng.normal(size=900)*np.exp(-np.arange(900)/rng.uniform(40,220))*rng.uniform(.3,1.5)
+    return y*np.minimum(1,np.minimum(t*12,(d-t)*8))
+def parla():   # suyun buhara dönüp alevi patlatması
+    t=tt(1.7); x=rng.normal(size=len(t)); return (sosfilt(butter(2,[70,900],'band',fs=SR,output='sos'),x)*1.1*np.exp(-t*2.2)+sosfilt(butter(2,[3000,9000],'band',fs=SR,output='sos'),x)*.35*np.exp(-t*3.2))*np.minimum(1,t*18)
 def tel(q,d=1.6,par=.45):   # telli çalgı
     N=int(SR/q); b=sosfilt(butter(1,2600+par*3000,fs=SR,output='sos'),rng.uniform(-1,1,N)); y=np.zeros(int(d*SR)); y[:N]=b
     for i in range(N,len(y),N):
@@ -55,6 +61,11 @@ for k,(s,sb) in enumerate(zip(Z,SAH)):
     if tip=='buyutec': ekle(fx,b+.5,esinti(.8),.20); ekle(fx,b+1.5,tok(),.20)
     if tip=='karsilastirma': ekle(fx,b+.6,esinti(.6),.22); ekle(fx,b+1.72,tok(),.42); ekle(fx,b+1.97,tok(),.42)
     if tip=='etiket': w=next((a for q,a,_ in s['kelime'] if q.lower().startswith('yerli')),b+2); ekle(fx,w-.5,esinti(.6),.25); ekle(fx,w+.12,cin(),.26)
+    if tip=='ocak' or sb.get('ocak')=='alev':
+        hl=sb.get('hal','alev'); d=s['son']-b; bl=lambda k,v: next((a for q,a,_ in s['kelime'] if q.lower().startswith(k)),b+v); kes=d if hl!='kapak' else min(d,bl('kapağı',.5)-b+1.45); ekle(fx,b,ates(kes),.16)
+        if hl=='su': t0=max(b+.9,bl('buhar',1.4)); ekle(fx,b+.45,esinti(.5),.16); ekle(fx,t0-.05,parla(),.55)
+        if hl=='dugme': ekle(fx,bl('ocağı',d*.55)+.35,tok(),.45)
+        if hl=='kapak': ekle(fx,b+kes-.03,tok(),.55); ekle(fx,b+kes,cin()*.5,.18)
     if tip=='imza': ekle(fx,b+.25,cin(),.18); ekle(fx,s['son']-.62,cin(),.30); ekle(fx,s['son']-.49,cin(),.20)
 bpm=96; vr=60/bpm; NT=lambda m:440*2**((m-69)/12)
 MEL=[(0,62),(.5,65),(1,69),(1.5,67),(2,65),(3,64),(4,62),(4.5,64),(5,65),(6,60),(6.5,64),(7,62)]; BAS=[(0,38),(1.5,45),(2,38),(3,45),(4,36),(5.5,43),(6,41),(7,45)]
